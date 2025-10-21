@@ -1,3 +1,4 @@
+import { useTranslations } from "next-intl";
 import type {ParsedMetafields} from '@shopify/hydrogen';
 import {parseSection} from '~/utils/parseSection';
 import {Link} from 'react-router';
@@ -5,6 +6,8 @@ import type {SectionStoreProfileFragment} from 'storefrontapi.generated';
 import type {Key, ReactElement, JSXElementConstructor, ReactNode} from 'react';
 
 export function SectionStoreProfile(props: SectionStoreProfileFragment) {
+const t = useTranslations("store-profile-section");
+
   const section = parseSection<
     SectionStoreProfileFragment,
     // override metafields types that have been parsed
@@ -19,7 +22,7 @@ export function SectionStoreProfile(props: SectionStoreProfileFragment) {
 
   return (
     <section id={props.id} className="store">
-      <Link to={`/stores`}>Back to Stores</Link>
+      <Link to={`/stores`}>{t('navigation.back-to-stores')}</Link>
       <div>
         <br />
         {image?.image?.url && (
@@ -34,13 +37,13 @@ export function SectionStoreProfile(props: SectionStoreProfileFragment) {
       {description && <p>{description.value}</p>}
       <br />
       <div>
-        <h5>Address</h5>
+        <h5>{t('headings.address')}</h5>
         {address && <address>{address.value}</address>}
       </div>
       {hours?.parsedValue && (
         <div>
           <br />
-          <h5>Opening Hours</h5>
+          <h5>{t('headings.opening-hours')}</h5>
           {hours.parsedValue.map((day: string) => (
             <p key={day}>{day}</p>
           ))}

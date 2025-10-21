@@ -1,3 +1,4 @@
+import { useTranslations } from "next-intl";
 import {CartProvider, useCart} from '@shopify/hydrogen-react';
 import type {CartLineInput} from '@shopify/hydrogen-react/storefront-api-types';
 
@@ -15,14 +16,15 @@ export function App() {
 }
 
 function CartComponent() {
+const t = useTranslations("cart-provider-example");
+
   const {linesAdd, status} = useCart();
 
   const merchandise: CartLineInput = {merchandiseId: '{id-here}'};
 
   return (
-    <div>
-      Cart Status: {status}
-      <button onClick={() => linesAdd([merchandise])}>Add Line</button>
+    <div>{t('status.display-message', { "status": status })}
+      <button onClick={() => linesAdd([merchandise])}>{t('buttons.add-line')}</button>
     </div>
   );
 }

@@ -1,0 +1,183 @@
+{
+  "search": {
+    "headings": {
+      "page-title": "Search"
+    },
+    "forms": {
+      "search-placeholder": "Search…"
+    },
+    "buttons": {
+      "search-submit": "Search"
+    }
+  },
+  "collections": {
+    "headings": {
+      "page-title": "Products"
+    }
+  },
+  "account-orders-page": {
+    "messages": {
+      "no-orders-found": "No orders found matching your search.",
+      "no-orders-yet": "You haven't placed any orders yet."
+    },
+    "links": {
+      "clear-filters": "Clear filters →",
+      "start-shopping": "Start Shopping →",
+      "view-order": "View Order →"
+    },
+    "forms": {
+      "filter-legend": "Filter Orders"
+    },
+    "placeholders": {
+      "order-number": "Order #",
+      "confirmation-number": "Confirmation #"
+    },
+    "buttons": {
+      "search": "\"Search\"",
+      "searching": "\"Searching\"",
+      "clear": "Clear"
+    },
+    "labels": {
+      "confirmation-number": "Confirmation: {orderConfirmationNumber}"
+    }
+  },
+  "root-layout": {
+    "errors": {
+      "heading": "Oops"
+    }
+  },
+  "header-navigation": {
+    "navigation": {
+      "home": "Home"
+    },
+    "buttons": {
+      "search": "Search"
+    },
+    "cart": {
+      "label": "Cart",
+      "label-with-count": "\"Cart {count}\""
+    },
+    "auth": {
+      "sign-in": "Sign in",
+      "account": "Account"
+    }
+  },
+  "virtual-root": {
+    "page": {
+      "title": "Hydrogen"
+    },
+    "errors": {
+      "report-message": "Please report this error"
+    }
+  },
+  "virtual-routes-layout": {
+    "page": {
+      "title": "Hydrogen"
+    }
+  },
+  "icon-close": {
+    "accessibility": {
+      "close-icon-title": "Close"
+    }
+  },
+  "optimistic-input-example": {
+    "buttons": {
+      "remove-item": "Remove"
+    }
+  },
+  "cart-form-custom-example": {
+    "color-swatches": {
+      "green": "Green color swatch"
+    }
+  },
+  "analytics-cart-view-example": {
+    "headings": {
+      "cart": "Cart"
+    }
+  },
+  "cart-provider-example": {
+    "status": {
+      "display-message": "Cart Status: {status}"
+    },
+    "buttons": {
+      "add-line": "Add Line"
+    }
+  },
+  "doc-page": {
+    "labels": {
+      "required": "required"
+    },
+    "headings": {
+      "example-code": "Example code"
+    }
+  },
+  "account-register-page": {
+    "headings": {
+      "register": "Register."
+    },
+    "labels": {
+      "email-address": "Email address",
+      "password": "Password",
+      "password-confirm": "Re-enter password"
+    },
+    "placeholders": {
+      "email-address": "Email address",
+      "password": "Password",
+      "password-confirm": "Re-enter password"
+    },
+    "buttons": {
+      "register": "Register"
+    },
+    "links": {
+      "login": "Login →"
+    }
+  },
+  "store-profile-section": {
+    "navigation": {
+      "back-to-stores": "Back to Stores"
+    },
+    "headings": {
+      "address": "Address",
+      "opening-hours": "Opening Hours"
+    }
+  },
+  "b2b-location-selector": {
+    "errors": {
+      "no-company-found": "No company found for logged in user."
+    },
+    "headings": {
+      "logged-in-for-company": "Logged in for {companyName}"
+    },
+    "labels": {
+      "choose-location": "Choose a location:"
+    }
+  },
+  "bundled-variants": {
+    "variant": {
+      "title-suffix": "\"- {bundledVariantTitle}\"",
+      "quantity-label": "Qty: {quantity}"
+    }
+  },
+  "account-password-reset-page": {
+    "headings": {
+      "reset-password": "Reset Password."
+    },
+    "descriptions": {
+      "enter-new-password": "Enter a new password for your account."
+    },
+    "labels": {
+      "password": "Password",
+      "confirm-password": "Re-enter password"
+    },
+    "placeholders": {
+      "password": "Password",
+      "confirm-password": "Re-enter password"
+    },
+    "buttons": {
+      "reset": "Reset"
+    },
+    "links": {
+      "back-to-login": "Back to login →"
+    }
+  }
+}

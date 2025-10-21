@@ -1,3 +1,4 @@
+import { useTranslations } from "next-intl";
 import type {LoaderFunctionArgs} from '@remix-run/node';
 import {json} from '@remix-run/node';
 import {useLoaderData, useMatches} from '@remix-run/react';
@@ -74,6 +75,8 @@ function Prop({
     isOptional?: boolean;
   };
 }) {
+const t = useTranslations("doc-page");
+
   return (
     <div>
       <div className="flex gap-4 mb-2">
@@ -81,7 +84,7 @@ function Prop({
         <div className="font-mono bg-slate-100 rounded-sm px-2">
           {prop.value}
         </div>
-        <div className="text-red-900 bg-red-300 rounded-sm px-2">required</div>
+        <div className="text-red-900 bg-red-300 rounded-sm px-2">{t('labels.required')}</div>
       </div>
       <p
         dangerouslySetInnerHTML={{
@@ -97,13 +100,15 @@ function Examples({
 }: {
   examples: {title: string; code: string; language: string}[];
 }) {
+const t = useTranslations("doc-page");
+
   const [selectedExample, setSelectedExample] = useState(0);
 
   if (!examples) return;
 
   return (
     <div className="mt-8">
-      <h3 className="font-mono font-bold text-lg my-4">Example code</h3>
+      <h3 className="font-mono font-bold text-lg my-4">{t('headings.example-code')}</h3>
       <div>
         <div>
           {examples.map((example, index) => (

@@ -1,3 +1,4 @@
+import { useTranslations } from "next-intl";
 import type {Route} from './+types/collections.all';
 import {
   useLoaderData,
@@ -50,11 +51,13 @@ function loadDeferredData({context}: Route.LoaderArgs) {
 }
 
 export default function Collection() {
+const t = useTranslations("collections");
+
   const {products} = useLoaderData<typeof loader>();
 
   return (
     <div className="collection">
-      <h1>Products</h1>
+      <h1>{t('headings.page-title')}</h1>
       <PaginatedResourceSection<CollectionItemFragment>
         connection={products}
         resourcesClassName="products-grid"

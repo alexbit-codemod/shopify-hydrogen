@@ -1,3 +1,4 @@
+import { useTranslations } from "next-intl";
 import {
   useLoaderData,
 } from 'react-router';
@@ -36,24 +37,26 @@ export async function loader({request, context}: Route.LoaderArgs) {
  * Renders the /search route
  */
 export default function SearchPage() {
+const t = useTranslations("search");
+
   const {type, term, result, error} = useLoaderData<typeof loader>();
   if (type === 'predictive') return null;
 
   return (
     <div className="search">
-      <h1>Search</h1>
+      <h1>{t('headings.page-title')}</h1>
       <SearchForm>
         {({inputRef}) => (
           <>
             <input
               defaultValue={term}
               name="q"
-              placeholder="Search…"
+              placeholder={t('forms.search-placeholder')}
               ref={inputRef}
               type="search"
             />
             &nbsp;
-            <button type="submit">Search</button>
+            <button type="submit">{t('buttons.search-submit')}</button>
           </>
         )}
       </SearchForm>

@@ -1,3 +1,4 @@
+import { useTranslations } from "next-intl";
 import {Suspense} from 'react';
 import {Await, NavLink, useAsyncValue} from 'react-router';
 import {
@@ -24,6 +25,8 @@ export function Header({
   publicStoreDomain,
 }: HeaderProps) {
   const {shop, menu} = header;
+  const t = useTranslations("header-navigation");
+  
   return (
     <header className="header">
       <NavLink prefetch="intent" to="/" style={activeLinkStyle} end>
@@ -34,8 +37,9 @@ export function Header({
         viewport="desktop"
         primaryDomainUrl={header.shop.primaryDomain.url}
         publicStoreDomain={publicStoreDomain}
+        t={t}
       />
-      <HeaderCtas isLoggedIn={isLoggedIn} cart={cart} />
+      <HeaderCtas isLoggedIn={isLoggedIn} cart={cart} t={t} />
     </header>
   );
 }
@@ -45,12 +49,15 @@ export function HeaderMenu({
   primaryDomainUrl,
   viewport,
   publicStoreDomain,
+  t,
 }: {
   menu: HeaderProps['header']['menu'];
   primaryDomainUrl: HeaderProps['header']['shop']['primaryDomain']['url'];
   viewport: Viewport;
   publicStoreDomain: HeaderProps['publicStoreDomain'];
+  t: ReturnType<typeof useTranslations>;
 }) {
+
   const className = `header-menu-${viewport}`;
   const {close} = useAside();
 
@@ -63,9 +70,7 @@ export function HeaderMenu({
           prefetch="intent"
           style={activeLinkStyle}
           to="/"
-        >
-          Home
-        </NavLink>
+        >{t('navigation.home')}</NavLink>
       )}
       {(menu || FALLBACK_HEADER_MENU).items.map((item) => {
         if (!item.url) return null;
@@ -98,19 +103,20 @@ export function HeaderMenu({
 function HeaderCtas({
   isLoggedIn,
   cart,
-}: Pick<HeaderProps, 'isLoggedIn' | 'cart'>) {
+  t,
+}: Pick<HeaderProps, 'isLoggedIn' | 'cart'> & {t: ReturnType<typeof useTranslations>}) {
   return (
     <nav className="header-ctas" role="navigation">
       <HeaderMenuMobileToggle />
       <NavLink prefetch="intent" to="/account" style={activeLinkStyle}>
-        <Suspense fallback="Sign in">
-          <Await resolve={isLoggedIn} errorElement="Sign in">
-            {(isLoggedIn) => (isLoggedIn ? 'Account' : 'Sign in')}
+        <Suspense fallback={t('auth.sign-in')}>
+          <Await resolve={isLoggedIn} errorElement={t('auth.sign-in')}>
+            {(isLoggedIn) => (isLoggedIn ? t('auth.account') : t('auth.sign-in'))}
           </Await>
         </Suspense>
       </NavLink>
-      <SearchToggle />
-      <CartToggle cart={cart} />
+      <SearchToggle t={t} />
+      <CartToggle cart={cart} t={t} />
     </nav>
   );
 }
@@ -127,16 +133,14 @@ function HeaderMenuMobileToggle() {
   );
 }
 
-function SearchToggle() {
+function SearchToggle({t}: {t: ReturnType<typeof useTranslations>}) {
   const {open} = useAside();
   return (
-    <button className="reset" onClick={() => open('search')}>
-      Search
-    </button>
+    <button className="reset" onClick={() => open('search')}>{t('buttons.search')}</button>
   );
 }
 
-function CartBadge({count}: {count: number | null}) {
+function CartBadge({count, t}: {count: number | null; t: ReturnType<typeof useTranslations>}) {
   const {open} = useAside();
   const {publish, shop, cart, prevCart} = useAnalytics();
 
@@ -154,25 +158,25 @@ function CartBadge({count}: {count: number | null}) {
         } as CartViewPayload);
       }}
     >
-      Cart {count === null ? <span>&nbsp;</span> : count}
+      {count === null ? t('cart.label') : t('cart.label-with-count', { count })}
     </a>
   );
 }
 
-function CartToggle({cart}: Pick<HeaderProps, 'cart'>) {
+function CartToggle({cart, t}: Pick<HeaderProps, 'cart'> & {t: ReturnType<typeof useTranslations>}) {
   return (
-    <Suspense fallback={<CartBadge count={null} />}>
+    <Suspense fallback={<CartBadge count={null} t={t} />}>
       <Await resolve={cart}>
-        <CartBanner />
+        <CartBanner t={t} />
       </Await>
     </Suspense>
   );
 }
 
-function CartBanner() {
+function CartBanner({t}: {t: ReturnType<typeof useTranslations>}) {
   const originalCart = useAsyncValue() as CartApiQueryFragment | null;
   const cart = useOptimisticCart(originalCart);
-  return <CartBadge count={cart?.totalQuantity ?? 0} />;
+  return <CartBadge count={cart?.totalQuantity ?? 0} t={t} />;
 }
 
 const FALLBACK_HEADER_MENU = {

@@ -1,3 +1,4 @@
+import { useTranslations } from "next-intl";
 import {Link} from 'react-router';
 import {Image} from '@shopify/hydrogen';
 import type {
@@ -10,6 +11,8 @@ export function BundledVariants({
 }: {
   variants: ProductVariantComponent[];
 }) {
+const t = useTranslations("bundled-variants");
+
   return (
     <div
       style={{
@@ -48,11 +51,9 @@ export function BundledVariants({
               >
                 <small>
                   {bundledVariant.product.title}
-                  {bundledVariant.title !== 'Default Title'
-                    ? `- ${bundledVariant.title}`
-                    : null}
+                  {bundledVariant.title !== 'Default Title' ? t('variant.title-suffix', { bundledVariantTitle: bundledVariant.title }) : null}
                 </small>
-                <small>Qty: {quantity}</small>
+                <small>{t('variant.quantity-label', { "quantity": quantity })}</small>
               </div>
             </Link>
           );

@@ -1,3 +1,4 @@
+import { useTranslations } from "next-intl";
 import {
   Link,
   useLoaderData,
@@ -61,11 +62,12 @@ export async function loader({request, context}: Route.LoaderArgs) {
 export default function Orders() {
   const {customer, filters} = useLoaderData<OrdersLoaderData>();
   const {orders} = customer;
+  const t = useTranslations("account-orders-page");
 
   return (
     <div className="orders">
-      <OrderSearchForm currentFilters={filters} />
-      <OrdersTable orders={orders} filters={filters} />
+      <OrderSearchForm currentFilters={filters} t={t} />
+      <OrdersTable orders={orders} filters={filters} t={t} />
     </div>
   );
 }
@@ -73,9 +75,11 @@ export default function Orders() {
 function OrdersTable({
   orders,
   filters,
+  t,
 }: {
   orders: CustomerOrdersFragment['orders'];
   filters: OrderFilterParams;
+  t: ReturnType<typeof useTranslations>;
 }) {
   const hasFilters = !!(filters.name || filters.confirmationNumber);
 
@@ -83,32 +87,33 @@ function OrdersTable({
     <div className="acccount-orders" aria-live="polite">
       {orders?.nodes.length ? (
         <PaginatedResourceSection connection={orders}>
-          {({node: order}) => <OrderItem key={order.id} order={order} />}
+          {({node: order}) => <OrderItem key={order.id} order={order} t={t} />}
         </PaginatedResourceSection>
       ) : (
-        <EmptyOrders hasFilters={hasFilters} />
+        <EmptyOrders hasFilters={hasFilters} t={t} />
       )}
     </div>
   );
 }
 
-function EmptyOrders({hasFilters = false}: {hasFilters?: boolean}) {
+function EmptyOrders({hasFilters = false, t}: {hasFilters?: boolean; t: ReturnType<typeof useTranslations>}) {
+
   return (
     <div>
       {hasFilters ? (
         <>
-          <p>No orders found matching your search.</p>
+          <p>{t('messages.no-orders-found')}</p>
           <br />
           <p>
-            <Link to="/account/orders">Clear filters →</Link>
+            <Link to="/account/orders">{t('links.clear-filters')}</Link>
           </p>
         </>
       ) : (
         <>
-          <p>You haven&apos;t placed any orders yet.</p>
+          <p>{t('messages.no-orders-yet')}</p>
           <br />
           <p>
-            <Link to="/collections">Start Shopping →</Link>
+            <Link to="/collections">{t('links.start-shopping')}</Link>
           </p>
         </>
       )}
@@ -118,9 +123,12 @@ function EmptyOrders({hasFilters = false}: {hasFilters?: boolean}) {
 
 function OrderSearchForm({
   currentFilters,
+  t,
 }: {
   currentFilters: OrderFilterParams;
+  t: ReturnType<typeof useTranslations>;
 }) {
+
   const [searchParams, setSearchParams] = useSearchParams();
   const navigation = useNavigation();
   const isSearching =
@@ -156,13 +164,13 @@ function OrderSearchForm({
       aria-label="Search orders"
     >
       <fieldset className="order-search-fieldset">
-        <legend className="order-search-legend">Filter Orders</legend>
+        <legend className="order-search-legend">{t('forms.filter-legend')}</legend>
 
         <div className="order-search-inputs">
           <input
             type="search"
             name={ORDER_FILTER_FIELDS.NAME}
-            placeholder="Order #"
+            placeholder={t('placeholders.order-number')}
             aria-label="Order number"
             defaultValue={currentFilters.name || ''}
             className="order-search-input"
@@ -170,7 +178,7 @@ function OrderSearchForm({
           <input
             type="search"
             name={ORDER_FILTER_FIELDS.CONFIRMATION_NUMBER}
-            placeholder="Confirmation #"
+            placeholder={t('placeholders.confirmation-number')}
             aria-label="Confirmation number"
             defaultValue={currentFilters.confirmationNumber || ''}
             className="order-search-input"
@@ -179,7 +187,7 @@ function OrderSearchForm({
 
         <div className="order-search-buttons">
           <button type="submit" disabled={isSearching}>
-            {isSearching ? 'Searching' : 'Search'}
+            {isSearching ? t('buttons.searching') : t('buttons.search')}
           </button>
           {hasFilters && (
             <button
@@ -189,9 +197,7 @@ function OrderSearchForm({
                 setSearchParams(new URLSearchParams());
                 formRef.current?.reset();
               }}
-            >
-              Clear
-            </button>
+            >{t('buttons.clear')}</button>
           )}
         </div>
       </fieldset>
@@ -199,7 +205,8 @@ function OrderSearchForm({
   );
 }
 
-function OrderItem({order}: {order: OrderItemFragment}) {
+function OrderItem({order, t}: {order: OrderItemFragment; t: ReturnType<typeof useTranslations>}) {
+
   const fulfillmentStatus = flattenConnection(order.fulfillments)[0]?.status;
   return (
     <>
@@ -209,12 +216,12 @@ function OrderItem({order}: {order: OrderItemFragment}) {
         </Link>
         <p>{new Date(order.processedAt).toDateString()}</p>
         {order.confirmationNumber && (
-          <p>Confirmation: {order.confirmationNumber}</p>
+          <p>{t('labels.confirmation-number', { "orderConfirmationNumber": order.confirmationNumber })}</p>
         )}
         <p>{order.financialStatus}</p>
         {fulfillmentStatus && <p>{fulfillmentStatus}</p>}
         <Money data={order.totalPrice} />
-        <Link to={`/account/orders/${btoa(order.id)}`}>View Order →</Link>
+        <Link to={`/account/orders/${btoa(order.id)}`}>{t('links.view-order')}</Link>
       </fieldset>
       <br />
     </>

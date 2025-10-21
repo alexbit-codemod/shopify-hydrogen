@@ -1,3 +1,4 @@
+import { useTranslations } from "next-intl";
 // This file is the layout export for virtual routes
 // that works with v3_routeConfig.
 // It does not affect the routes from the user app.
@@ -9,6 +10,8 @@ import {Layout as VirtualLayout} from './components/Layout.jsx';
 import styles from './assets/styles.css?url';
 
 export default function Layout() {
+const t = useTranslations("virtual-routes-layout");
+
   const nonce = useNonce();
   return (
     <html lang="en">
@@ -16,7 +19,7 @@ export default function Layout() {
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width,initial-scale=1" />
         <link rel="stylesheet" href={styles}></link>
-        <title>Hydrogen</title>
+        <title>{t('page.title')}</title>
         <meta
           name="description"
           content="A custom storefront powered by Hydrogen"
