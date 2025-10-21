@@ -1,3 +1,4 @@
+import { useTranslations } from "next-intl";
 import {Analytics, getShopAnalytics, useNonce} from '@shopify/hydrogen';
 import {
   Outlet,
@@ -184,6 +185,8 @@ export default function App() {
 }
 
 export function ErrorBoundary() {
+const t = useTranslations("root-layout");
+
   const error = useRouteError();
   let errorMessage = 'Unknown error';
   let errorStatus = 500;
@@ -197,7 +200,7 @@ export function ErrorBoundary() {
 
   return (
     <div className="route-error">
-      <h1>Oops</h1>
+      <h1>{t('errors.heading')}</h1>
       <h2>{errorStatus}</h2>
       {errorMessage && (
         <fieldset>

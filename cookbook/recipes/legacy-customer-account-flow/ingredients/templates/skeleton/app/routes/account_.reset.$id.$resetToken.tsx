@@ -1,3 +1,4 @@
+import { useTranslations } from "next-intl";
 import {Form, useActionData, data, redirect} from 'react-router';
 import type {Route} from './+types/account_.reset.$id.$resetToken';
 
@@ -57,15 +58,17 @@ export async function action({request, context, params}: Route.ActionArgs) {
 }
 
 export default function Reset() {
+const t = useTranslations("account-password-reset-page");
+
   const action = useActionData<ActionResponse>();
 
   return (
     <div className="account-reset">
-      <h1>Reset Password.</h1>
-      <p>Enter a new password for your account.</p>
+      <h1>{t('headings.reset-password')}</h1>
+      <p>{t('descriptions.enter-new-password')}</p>
       <Form method="POST">
         <fieldset>
-          <label htmlFor="password">Password</label>
+          <label htmlFor="password">{t('labels.password')}</label>
           <input
             aria-label="Password"
             autoComplete="current-password"
@@ -74,18 +77,18 @@ export default function Reset() {
             id="password"
             minLength={8}
             name="password"
-            placeholder="Password"
+            placeholder={t('placeholders.password')}
             required
             type="password"
           />
-          <label htmlFor="passwordConfirm">Re-enter password</label>
+          <label htmlFor="passwordConfirm">{t('labels.confirm-password')}</label>
           <input
             aria-label="Re-enter password"
             autoComplete="current-password"
             id="passwordConfirm"
             minLength={8}
             name="passwordConfirm"
-            placeholder="Re-enter password"
+            placeholder={t('placeholders.confirm-password')}
             required
             type="password"
           />
@@ -99,11 +102,11 @@ export default function Reset() {
         ) : (
           <br />
         )}
-        <button type="submit">Reset</button>
+        <button type="submit">{t('buttons.reset')}</button>
       </Form>
       <br />
       <p>
-        <a href="/account/login">Back to login →</a>
+        <a href="/account/login">{t('links.back-to-login')}</a>
       </p>
     </div>
   );

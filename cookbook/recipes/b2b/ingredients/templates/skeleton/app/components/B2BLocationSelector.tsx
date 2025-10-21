@@ -1,3 +1,4 @@
+import { useTranslations } from "next-intl";
 import {CartForm} from '@shopify/hydrogen';
 import type {
   CustomerCompanyLocation,
@@ -6,6 +7,8 @@ import type {
 import {useB2BLocation} from '~/components/B2BLocationProvider';
 
 export function B2BLocationSelector() {
+const t = useTranslations("b2b-location-selector");
+
   const {company, modalOpen, setModalOpen} = useB2BLocation();
 
   const locations = company?.locations?.edges
@@ -17,13 +20,13 @@ export function B2BLocationSelector() {
     : [];
 
   if (!company || !modalOpen)
-    return <p>No company found for logged in user.</p>;
+    return <p>{t('errors.no-company-found')}</p>;
 
   return (
     <div className="modal">
       <div className="modal-content">
-        <h2>Logged in for {company.name}</h2>
-        <legend>Choose a location:</legend>
+        <h2>{t('headings.logged-in-for-company', { "companyName": company.name })}</h2>
+        <legend>{t('labels.choose-location')}</legend>
         <div className="location-list">
           {locations.map((location: CustomerCompanyLocation) => {
             const addressLines =

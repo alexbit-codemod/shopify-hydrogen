@@ -1,3 +1,4 @@
+import { useTranslations } from "next-intl";
 import {CartForm, OptimisticInput, useOptimisticData} from '@shopify/hydrogen';
 import {CartLine} from '@shopify/hydrogen-react/storefront-api-types';
 
@@ -6,6 +7,8 @@ type OptimisticData = {
 };
 
 export default function Cart({line}: {line: CartLine}) {
+const t = useTranslations("optimistic-input-example");
+
   const optimisticId = line.id;
   const optimisticData = useOptimisticData<OptimisticData>(optimisticId);
 
@@ -24,7 +27,7 @@ export default function Cart({line}: {line: CartLine}) {
           lineIds: [line.id],
         }}
       >
-        <button type="submit">Remove</button>
+        <button type="submit">{t('buttons.remove-item')}</button>
         <OptimisticInput id={optimisticId} data={{action: 'remove'}} />
       </CartForm>
     </div>

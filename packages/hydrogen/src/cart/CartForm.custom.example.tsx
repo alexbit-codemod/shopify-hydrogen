@@ -1,3 +1,4 @@
+import { useTranslations } from "next-intl";
 import {type ActionFunctionArgs, data} from 'react-router';
 import {
   type CartQueryDataReturn,
@@ -8,6 +9,8 @@ import {type CartLineInput} from '@shopify/hydrogen-react/storefront-api-types';
 import invariant from 'tiny-invariant';
 
 export default function Cart() {
+const t = useTranslations("cart-form-custom-example");
+
   return (
     <CartForm
       action="CustomEditInPlace"
@@ -21,7 +24,7 @@ export default function Cart() {
         removeLines: ['gid://shopify/CartLine/123456789'],
       }}
     >
-      <button>Green color swatch</button>
+      <button>{t('color-swatches.green')}</button>
     </CartForm>
   );
 }

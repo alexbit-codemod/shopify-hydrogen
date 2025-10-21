@@ -1,6 +1,9 @@
+import { useTranslations } from "next-intl";
 import {SVGProps} from 'react';
 
 export function IconClose(props: SVGProps<SVGSVGElement>) {
+const t = useTranslations("icon-close");
+
   return (
     <svg
       width="20px"
@@ -8,7 +11,7 @@ export function IconClose(props: SVGProps<SVGSVGElement>) {
       {...props}
       stroke={props.stroke || 'currentColor'}
     >
-      <title>Close</title>
+      <title>{t('accessibility.close-icon-title')}</title>
       <line
         x1="4.44194"
         y1="4.30806"

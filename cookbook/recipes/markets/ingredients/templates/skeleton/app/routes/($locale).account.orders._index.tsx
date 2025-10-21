@@ -1,3 +1,4 @@
+import { useTranslations } from "next-intl";
 import {
   useLoaderData,
 } from 'react-router';
@@ -66,18 +67,22 @@ function OrdersTable({orders}: Pick<CustomerOrdersFragment, 'orders'>) {
 }
 
 function EmptyOrders() {
+const t = useTranslations("account-orders-page");
+
   return (
     <div>
-      <p>You haven&apos;t placed any orders yet.</p>
+      <p>{t('messages.no-orders-yet')}</p>
       <br />
       <p>
-        <Link to="/collections">Start Shopping →</Link>
+        <Link to="/collections">{t('links.start-shopping')}</Link>
       </p>
     </div>
   );
 }
 
 function OrderItem({order}: {order: OrderItemFragment}) {
+const t = useTranslations("account-orders-page");
+
   const fulfillmentStatus = flattenConnection(order.fulfillments)[0]?.status;
   return (
     <>
@@ -89,7 +94,7 @@ function OrderItem({order}: {order: OrderItemFragment}) {
         <p>{order.financialStatus}</p>
         {fulfillmentStatus && <p>{fulfillmentStatus}</p>}
         <Money data={order.totalPrice} />
-        <Link to={`/account/orders/${btoa(order.id)}`}>View Order →</Link>
+        <Link to={`/account/orders/${btoa(order.id)}`}>{t('links.view-order')}</Link>
       </fieldset>
       <br />
     </>
