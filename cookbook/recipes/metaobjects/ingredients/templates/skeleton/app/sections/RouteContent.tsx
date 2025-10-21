@@ -1,11 +1,14 @@
+import { useTranslations } from "next-intl";
 import {SECTIONS_FRAGMENT, Sections} from '~/sections/Sections';
 import {EditRoute} from '~/components/EditRoute';
 
 import type {RouteContentQuery} from 'storefrontapi.generated';
 
 export function RouteContent({route}: {route: RouteContentQuery['route']}) {
+const t = useTranslations("route-content");
+
   if (!route?.sections) {
-    return <p>No route content sections</p>;
+    return <p>{t('messages.no-sections')}</p>;
   }
 
   return (

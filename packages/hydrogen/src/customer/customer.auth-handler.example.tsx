@@ -1,3 +1,4 @@
+import { useTranslations } from "next-intl";
 // Example: Custom session implementation in server.ts
 // This shows how to use a custom session class with Hydrogen
 import {createHydrogenContext, type HydrogenSession} from '@shopify/hydrogen';
@@ -139,6 +140,8 @@ export async function loader({context}: LoaderFunctionArgs) {
 }
 
 export function ErrorBoundary() {
+const t = useTranslations("customer-auth-handler");
+
   const error = useRouteError();
   const location = useLocation();
 
@@ -149,9 +152,7 @@ export function ErrorBoundary() {
           href={`/account/login?${new URLSearchParams({
             return_to: location.pathname,
           }).toString()}`}
-        >
-          Login
-        </a>
+        >{t('actions.login')}</a>
       );
     }
   }
@@ -159,6 +160,8 @@ export function ErrorBoundary() {
 
 // this should be an default export
 export function Route() {
+const t = useTranslations("customer-auth-handler");
+
   const {customer} = useLoaderData<typeof loader>();
 
   return (
@@ -166,8 +169,7 @@ export function Route() {
       {customer ? (
         <>
           <div style={{marginBottom: 24}}>
-            <b>
-              Welcome {customer.firstName} {customer.lastName}
+            <b>{t('messages.welcome-customer', { "customerFirstName": customer.firstName, "customerLastName": customer.lastName })}
             </b>
           </div>
         </>

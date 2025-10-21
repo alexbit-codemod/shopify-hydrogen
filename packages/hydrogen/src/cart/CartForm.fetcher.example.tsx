@@ -1,3 +1,4 @@
+import { useTranslations } from "next-intl";
 import {useFetcher} from 'react-router';
 import {type ActionFunctionArgs, data} from 'react-router';
 import {
@@ -10,6 +11,8 @@ import invariant from 'tiny-invariant';
 import type {Cart} from '@shopify/hydrogen/storefront-api-types';
 
 export function ThisIsGift({metafield}: {metafield: Cart['metafield']}) {
+const t = useTranslations("cart-form-fetcher-example");
+
   const fetcher = useFetcher();
 
   const buildFormInput: (
@@ -42,7 +45,7 @@ export function ThisIsGift({metafield}: {metafield: Cart['metafield']}) {
           );
         }}
       />
-      <label htmlFor="isGift">This is a gift</label>
+      <label htmlFor="isGift">{t('labels.gift-checkbox')}</label>
     </div>
   );
 }

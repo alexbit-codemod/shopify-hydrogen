@@ -1,3 +1,4 @@
+import { useTranslations } from "next-intl";
 import * as React from 'react';
 import {Pagination} from '@shopify/hydrogen';
 
@@ -13,6 +14,8 @@ export function PaginatedResourceSection<NodesType>({
   children: React.FunctionComponent<{node: NodesType; index: number}>;
   resourcesClassName?: string;
 }) {
+const t = useTranslations("paginated-resource-section");
+
   return (
     <Pagination connection={connection}>
       {({nodes, isLoading, PreviousLink, NextLink}) => {
@@ -23,7 +26,7 @@ export function PaginatedResourceSection<NodesType>({
         return (
           <div>
             <PreviousLink>
-              {isLoading ? 'Loading...' : <span>↑ Load previous</span>}
+              {isLoading ? t('buttons.load-previous-loading') : <span>{t('buttons.load-previous')}</span>}
             </PreviousLink>
             {resourcesClassName ? (
               <div className={resourcesClassName}>{resourcesMarkup}</div>
@@ -31,7 +34,7 @@ export function PaginatedResourceSection<NodesType>({
               resourcesMarkup
             )}
             <NextLink>
-              {isLoading ? 'Loading...' : <span>Load more ↓</span>}
+              {isLoading ? t('buttons.load-more-loading') : <span>{t('buttons.load-more')}</span>}
             </NextLink>
           </div>
         );

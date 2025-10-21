@@ -1,3 +1,4 @@
+import { useTranslations } from "next-intl";
 import {type LoaderFunctionArgs} from '@shopify/remix-oxygen';
 import {useLoaderData, Link} from 'react-router';
 import {getPaginationVariables, Pagination} from '@shopify/hydrogen';
@@ -29,10 +30,12 @@ export async function loader({
 }
 
 export default function Collection() {
+const t = useTranslations("pagination-multiple-example");
+
   const {womensProducts, mensProducts} = useLoaderData<typeof loader>();
   return (
     <div className="collection">
-      <h1>Womens</h1>
+      <h1>{t('headings.womens-collection')}</h1>
 
       <Pagination
         connection={womensProducts?.collection?.products}
@@ -43,7 +46,7 @@ export default function Collection() {
           return (
             <div>
               <PreviousLink>
-                {isLoading ? 'Loading...' : <span>↑ Load previous</span>}
+                {isLoading ? t('buttons.previous-loading') : <span>{t('buttons.load-previous')}</span>}
               </PreviousLink>
               <div>
                 {nodes.map((product) => (
@@ -55,14 +58,14 @@ export default function Collection() {
                 ))}
               </div>
               <NextLink>
-                {isLoading ? 'Loading...' : <span>Load more ↓</span>}
+                {isLoading ? t('buttons.next-loading') : <span>{t('buttons.load-more')}</span>}
               </NextLink>
             </div>
           );
         }}
       </Pagination>
 
-      <h1>Mens</h1>
+      <h1>{t('headings.mens-collection')}</h1>
       <Pagination
         connection={mensProducts?.collection?.products}
         // Specify a unique namespace for the pagination links
@@ -72,7 +75,7 @@ export default function Collection() {
           return (
             <div>
               <PreviousLink>
-                {isLoading ? 'Loading...' : <span>↑ Load previous</span>}
+                {isLoading ? t('buttons.previous-loading-mens') : <span>{t('buttons.load-previous-mens')}</span>}
               </PreviousLink>
               <div>
                 {nodes.map((product) => (
@@ -84,7 +87,7 @@ export default function Collection() {
                 ))}
               </div>
               <NextLink>
-                {isLoading ? 'Loading...' : <span>Load more ↓</span>}
+                {isLoading ? t('buttons.next-loading-mens') : <span>{t('buttons.load-more-mens')}</span>}
               </NextLink>
             </div>
           );

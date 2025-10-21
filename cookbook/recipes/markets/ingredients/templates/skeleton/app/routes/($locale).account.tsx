@@ -1,3 +1,4 @@
+import { useTranslations } from "next-intl";
 import {
   data as remixData,
   Form,
@@ -58,6 +59,8 @@ export default function AccountLayout() {
 }
 
 function AccountMenu() {
+const t = useTranslations("account-navigation");
+
   function isActiveStyle({
     isActive,
     isPending,
@@ -73,16 +76,15 @@ function AccountMenu() {
 
   return (
     <nav role="navigation">
-      <Link variant="nav" to="/account/orders" style={isActiveStyle}>
-        Orders &nbsp;
+      <Link variant="nav" to="/account/orders" style={isActiveStyle}>{t('navigation.orders')}
       </Link>
       &nbsp;|&nbsp;
       <Link variant="nav" to="/account/profile" style={isActiveStyle}>
-        &nbsp; Profile &nbsp;
+        {t('navigation.profile')}
       </Link>
       &nbsp;|&nbsp;
       <Link variant="nav" to="/account/addresses" style={isActiveStyle}>
-        &nbsp; Addresses &nbsp;
+        {t('navigation.addresses')}
       </Link>
       &nbsp;|&nbsp;
       <Logout />
@@ -91,9 +93,11 @@ function AccountMenu() {
 }
 
 function Logout() {
+const t = useTranslations("account-navigation");
+
   return (
     <Form className="account-logout" method="POST" action="/account/logout">
-      &nbsp;<button type="submit">Sign out</button>
+      &nbsp;<button type="submit">{t('actions.sign-out')}</button>
     </Form>
   );
 }

@@ -1,3 +1,4 @@
+import { useTranslations } from "next-intl";
 import {useEffect, useState} from 'react';
 import type {LinksFunction} from 'react-router';
 import {Script} from '@shopify/hydrogen';
@@ -101,6 +102,8 @@ function NotificationBanner({
   hideNotification: boolean | undefined;
   setHideNotification: (hideNotification: boolean) => void;
 }) {
+const t = useTranslations("subrequest-profiler");
+
   if (hideNotification) {
     return null;
   }
@@ -117,35 +120,34 @@ function NotificationBanner({
           <IconClose />
         </button>
       </div>
-      <p>
-        Note: You may need to turn on 'Disable Cache' for your navigating
-        window.
-      </p>
+      <p>{t('notifications.disable-cache-note')}</p>
     </div>
   );
 }
 
 function EmptyState() {
+const t = useTranslations("subrequest-profiler");
+
   return (
     <div id="empty-view">
-      <p className="text-large bold">Navigate to your app</p>
-      <p className="text-normal">
-        Open your localhost to initiate subrequest profiler
-      </p>
+      <p className="text-large bold">{t('empty-state.navigate-heading')}</p>
+      <p className="text-normal">{t('empty-state.open-localhost-description')}</p>
       <Link to="/" target="_blank" className="link-margin-top">
-        <button className="primary">Open app</button>
+        <button className="primary">{t('buttons.open-app')}</button>
       </Link>
     </div>
   );
 }
 
 function DebugHeader() {
+const t = useTranslations("subrequest-profiler");
+
   return (
     <header className="justify-between text-large">
       <div className="flex-row">
-        <img className="logo" src={faviconDark} alt="Hydrogen logo" />
-        <h1>Subrequest Profiler</h1>
-        <span className="pill">Development</span>
+        <img className="logo" src={faviconDark} alt={t('images.hydrogen-logo-alt')} />
+        <h1>{t('headings.subrequest-profiler')}</h1>
+        <span className="pill">{t('badges.development')}</span>
       </div>
     </header>
   );
@@ -162,12 +164,14 @@ function OptionsAndLegend({
   setHidePutRequests: (checked: boolean) => void;
   setPreserveLog: (checked: boolean) => void;
 }) {
+const t = useTranslations("subrequest-profiler");
+
   return (
     <div id="options-and-legend" className="justify-between pad">
       <div className="flex-row text-large">
         <button id="buttonClear" onClick={() => clearCallback()}>
           <IconDiscard />
-          <span>Clear</span>
+          <span>{t('buttons.clear')}</span>
         </button>
         <div className="form-control">
           <input
@@ -176,9 +180,7 @@ function OptionsAndLegend({
             checked={serverEvents.hidePutRequests}
             onChange={(event) => setHidePutRequests(event.target.checked)}
           />
-          <label htmlFor="hidePutRequests">
-            Hide cache update requests (PUT)
-          </label>
+          <label htmlFor="hidePutRequests">{t('controls.hide-put-requests-label')}</label>
         </div>
         <div className="form-control">
           <input
@@ -187,41 +189,41 @@ function OptionsAndLegend({
             checked={serverEvents.preserveLog}
             onChange={(event) => setPreserveLog(event.target.checked)}
           />
-          <label htmlFor="preserveLog">Preserve Log</label>
+          <label htmlFor="preserveLog">{t('controls.preserve-log-label')}</label>
         </div>
       </div>
       <div className="flex-row text-normal gap-small">
         <div className="legend flex-row">
-          <p className="bold-1">Main Request</p>
+          <p className="bold-1">{t('legend.main-request-title')}</p>
           <p className="flex-row gap-small">
-            <span
+            {t.rich('legend.time-on-server', {
+      component0: (chunks) => <span
               className="swatch"
               style={{
                 backgroundColor: WATERFALL_CONFIG.colors.server,
               }}
-            ></span>
-            Time on server
-          </p>
+            >{chunks}</span>
+    })}</p>
           <p className="flex-row gap-small">
-            <span
+            {t.rich('legend.time-to-stream', {
+      component0: (chunks) => <span
               className="swatch"
               style={{
                 backgroundColor: WATERFALL_CONFIG.colors.streaming,
               }}
-            ></span>
-            Time to stream to client
-          </p>
+            >{chunks}</span>
+    })}</p>
         </div>
         <div className="legend flex-row">
           <p className="flex-row gap-small">
-            <span
+            {t.rich('legend.sub-request', {
+      component0: (chunks) => <span
               className="swatch"
               style={{
                 backgroundColor: WATERFALL_CONFIG.colors.subRequest,
               }}
-            ></span>
-            Sub request
-          </p>
+            >{chunks}</span>
+    })}</p>
         </div>
       </div>
     </div>

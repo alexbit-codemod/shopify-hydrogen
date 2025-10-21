@@ -1,3 +1,4 @@
+import { useTranslations } from "next-intl";
 import type {Maybe} from '@shopify/hydrogen/customer-account-api-types';
 
 export type QuantityRulesProps = {
@@ -20,15 +21,17 @@ export function QuantityRules({
   minimum,
   increment,
 }: QuantityRulesProps) {
+const t = useTranslations("quantity-rules");
+
   return (
     <>
-      <h4>Quantity Rules</h4>
+      <h4>{t('headings.title')}</h4>
       <table className="rule-table">
         <thead>
           <tr>
-            <th className="table-haeading">Increment</th>
-            <th className="table-haeading">Minimum</th>
-            <th className="table-haeading">Maximum</th>
+            <th className="table-haeading">{t('table.headers.increment')}</th>
+            <th className="table-haeading">{t('table.headers.minimum')}</th>
+            <th className="table-haeading">{t('table.headers.maximum')}</th>
           </tr>
         </thead>
         <tbody>
