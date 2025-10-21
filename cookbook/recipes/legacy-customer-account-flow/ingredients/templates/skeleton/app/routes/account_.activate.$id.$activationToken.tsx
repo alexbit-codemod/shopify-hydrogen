@@ -1,3 +1,4 @@
+import { useTranslations } from "next-intl";
 import {Form, useActionData, data, redirect} from 'react-router';
 import type {Route} from './+types/account_.activate.$id.$activationToken';
 
@@ -75,36 +76,38 @@ export async function action({request, context, params}: Route.ActionArgs) {
 }
 
 export default function Activate() {
+const t = useTranslations("account-activation");
+
   const action = useActionData<ActionResponse>();
   const error = action?.error ?? null;
 
   return (
     <div className="account-activate">
-      <h1>Activate Account.</h1>
-      <p>Create your password to activate your account.</p>
+      <h1>{t('headings.activate-account')}</h1>
+      <p>{t('descriptions.create-password')}</p>
       <Form method="POST">
         <fieldset>
-          <label htmlFor="password">Password</label>
+          <label htmlFor="password">{t('labels.password')}</label>
           <input
             id="password"
             name="password"
             type="password"
             autoComplete="current-password"
-            placeholder="Password"
-            aria-label="Password"
+            placeholder={t('placeholders.password')}
+            aria-label={t('labels.password')}
             minLength={8}
             required
             // eslint-disable-next-line jsx-a11y/no-autofocus
             autoFocus
           />
-          <label htmlFor="passwordConfirm">Re-enter password</label>
+          <label htmlFor="passwordConfirm">{t('labels.password-confirm')}</label>
           <input
             id="passwordConfirm"
             name="passwordConfirm"
             type="password"
             autoComplete="current-password"
-            placeholder="Re-enter password"
-            aria-label="Re-enter password"
+            placeholder={t('placeholders.password-confirm')}
+            aria-label={t('labels.password-confirm')}
             minLength={8}
             required
           />
@@ -121,9 +124,7 @@ export default function Activate() {
         <button
           className="bg-primary text-contrast rounded py-2 px-4 focus:shadow-outline block w-full"
           type="submit"
-        >
-          Save
-        </button>
+        >{t('buttons.save')}</button>
       </Form>
     </div>
   );

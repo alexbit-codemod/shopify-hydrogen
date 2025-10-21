@@ -1,3 +1,4 @@
+import { useTranslations } from "next-intl";
 import {useState, useEffect} from 'react';
 import {Link, useMatches} from 'react-router';
 
@@ -7,6 +8,8 @@ import {Link, useMatches} from 'react-router';
  * This is only display when in development or when in preview branch deployment
  */
 export function EditRoute({routeId}: {routeId: string}) {
+const t = useTranslations("edit-route-component");
+
   const [url, setUrl] = useState<URL | null>(null);
   const [root] = useMatches();
   // @ts-expect-error data might not have publicStoreSubdomain
@@ -41,8 +44,6 @@ export function EditRoute({routeId}: {routeId: string}) {
         color: 'white',
         zIndex: 100,
       }}
-    >
-      Edit Route
-    </Link>
+    >{t('buttons.edit-route')}</Link>
   );
 }

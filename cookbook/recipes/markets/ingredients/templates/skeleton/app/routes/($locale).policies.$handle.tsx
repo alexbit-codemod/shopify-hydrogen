@@ -1,3 +1,4 @@
+import { useTranslations } from "next-intl";
 import {
   useLoaderData,
 } from 'react-router';
@@ -45,6 +46,8 @@ export async function loader({params, context}: Route.LoaderArgs) {
 }
 
 export default function Policy() {
+const t = useTranslations("policy-page");
+
   const {policy} = useLoaderData<typeof loader>();
 
   return (
@@ -52,7 +55,7 @@ export default function Policy() {
       <br />
       <br />
       <div>
-        <Link to="/policies">← Back to Policies</Link>
+        <Link to="/policies">{t('navigation.back-to-policies')}</Link>
       </div>
       <br />
       <h1>{policy.title}</h1>

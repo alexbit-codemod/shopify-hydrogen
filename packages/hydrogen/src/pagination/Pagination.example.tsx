@@ -1,3 +1,4 @@
+import { useTranslations } from "next-intl";
 import {type LoaderFunctionArgs} from '@shopify/remix-oxygen';
 import {Pagination, getPaginationVariables} from '@shopify/hydrogen';
 import {useLoaderData, Link} from 'react-router';
@@ -20,13 +21,15 @@ export async function loader({
 }
 
 export default function List() {
+const t = useTranslations("pagination-example");
+
   const {products} = useLoaderData<typeof loader>();
 
   return (
     <Pagination connection={products}>
       {({nodes, NextLink, PreviousLink}) => (
         <>
-          <PreviousLink>Previous</PreviousLink>
+          <PreviousLink>{t('navigation.previous')}</PreviousLink>
           <div>
             {nodes.map((product) => (
               <Link key={product.id} to={`/products/${product.handle}`}>
@@ -34,7 +37,7 @@ export default function List() {
               </Link>
             ))}
           </div>
-          <NextLink>Next</NextLink>
+          <NextLink>{t('navigation.next')}</NextLink>
         </>
       )}
     </Pagination>

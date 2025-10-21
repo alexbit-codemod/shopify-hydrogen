@@ -1,3 +1,4 @@
+import { useTranslations } from "next-intl";
 import {
   Link,
   useLoaderData,
@@ -54,11 +55,13 @@ function loadDeferredData({context}: Route.LoaderArgs) {
 }
 
 export default function Blogs() {
+const t = useTranslations("blogs-index");
+
   const {blogs} = useLoaderData<typeof loader>();
 
   return (
     <div className="blogs">
-      <h1>Blogs</h1>
+      <h1>{t('headings.page-title')}</h1>
       <div className="blogs-grid">
         <PaginatedResourceSection<BlogNode> connection={blogs}>
           {({node: blog}) => (

@@ -1,3 +1,4 @@
+import { useTranslations } from "next-intl";
 import {Await, Link} from 'react-router';
 import {Suspense, useId} from 'react';
 import type {
@@ -56,9 +57,11 @@ export function PageLayout({
 }
 
 function CartAside({cart}: {cart: PageLayoutProps['cart']}) {
+const t = useTranslations("page-layout");
+
   return (
     <Aside type="cart" heading="CART">
-      <Suspense fallback={<p>Loading cart ...</p>}>
+      <Suspense fallback={<p>{t('cart.loading-message')}</p>}>
         <Await resolve={cart}>
           {(cart) => {
             return <CartMain cart={cart} layout="aside" />;
@@ -70,6 +73,8 @@ function CartAside({cart}: {cart: PageLayoutProps['cart']}) {
 }
 
 function SearchAside() {
+const t = useTranslations("page-layout");
+
   const queriesDatalistId = useId();
   return (
     <Aside type="search" heading="SEARCH">
@@ -82,13 +87,13 @@ function SearchAside() {
                 name="q"
                 onChange={fetchResults}
                 onFocus={fetchResults}
-                placeholder="Search"
+                placeholder={t('search.input-placeholder')}
                 ref={inputRef}
                 type="search"
                 list={queriesDatalistId}
               />
               &nbsp;
-              <button onClick={goToSearch}>Search</button>
+              <button onClick={goToSearch}>{t('search.button-label')}</button>
             </>
           )}
         </SearchFormPredictive>
@@ -98,7 +103,7 @@ function SearchAside() {
             const {articles, collections, pages, products, queries} = items;
 
             if (state === 'loading' && term.current) {
-              return <div>Loading...</div>;
+              return <div>{t('search.loading-message')}</div>;
             }
 
             if (!total) {
@@ -137,7 +142,9 @@ function SearchAside() {
                     to={`${SEARCH_ENDPOINT}?q=${term.current}`}
                   >
                     <p>
-                      View all results for <q>{term.current}</q>
+                      {t.rich('search.view-all-results', {
+                        component0: (chunks) => <q>{term.current}</q>
+                      })}
                       &nbsp; →
                     </p>
                   </Link>

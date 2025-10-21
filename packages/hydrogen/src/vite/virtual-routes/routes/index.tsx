@@ -1,3 +1,4 @@
+import { useTranslations } from "next-intl";
 import {useLoaderData} from 'react-router';
 import type {LinksFunction} from 'react-router';
 import type {Shop} from '@shopify/hydrogen-react/storefront-api-types';
@@ -54,6 +55,8 @@ export function ErrorBoundary() {
 }
 
 export default function Index() {
+const t = useTranslations("storefront-welcome");
+
   const {
     isMockShop,
     layout: {shop},
@@ -68,51 +71,40 @@ export default function Index() {
     <>
       <Layout shopName={shopName}>
         {configDone ? <HydrogenLogoBaseColor /> : <HydrogenLogoBaseBW />}
-        <h1>Hello, {shopName}</h1>
-        <p>Welcome to your new custom storefront</p>
+        <h1>{t('greetings.hello-shop', { "shopName": shopName })}</h1>
+        <p>{t('headings.welcome-message')}</p>
 
         <section className="Banner">
           <div>
             <IconBanner />
             <h2>
-              {configDone
-                ? 'Create your first route'
-                : 'Configure storefront token'}
+              {t('banners.action-title', { configDone })}
             </h2>
           </div>
           {configDone ? (
             <p>
-              You&rsquo;re seeing this because you don&rsquo;t have a home route
-              in your project yet. <br />
-              Run <code>npx shopify hydrogen setup</code> to scaffold standard
-              Shopify routes. Learn more about
-              {` `}
+              {t('banners.no-home-route-description')}<br />
+              {t.rich('banners.setup-instructions-with-link', {
+                component0: (chunks) => <code>{chunks}</code>
+              })}
               <CreateRoutesLink />
             </p>
           ) : (
             <p>
-              You&rsquo;re seeing this because you have not yet configured your
-              storefront token. <br />
-              <br /> To link your store,{` `}
-              run{' '}
-              <code>
-                npx shopify hydrogen link && npx shopify hydrogen env pull
-              </code>
-              . Then, run <code>npx shopify hydrogen setup</code> to scaffold
-              standard Shopify routes.
+              {t('banners.no-token-description')}<br />
               <br />
-              Learn more about
-              {` `}
-              <a
-                target="_blank"
-                rel="norefferer noopener"
-                href="https://shopify.dev/docs/custom-storefronts/hydrogen/environment-variables"
-              >
-                editing environment variables
-              </a>
-              {` `}
-              and{` `}
-              <CreateRoutesLink />.
+              {t.rich('banners.token-setup-instructions', {
+                component0: (chunks) => <code>npx shopify hydrogen link && npx shopify hydrogen env pull</code>,
+                component1: (chunks) => <code>{chunks}</code>
+              })}
+              <br />
+              {t.rich('banners.environment-variables-link-text', {
+                component0: (chunks) => <a
+                  target="_blank"
+                  rel="norefferer noopener"
+                  href="https://shopify.dev/docs/custom-storefronts/hydrogen/environment-variables"
+                >{chunks}</a>
+              })} and <CreateRoutesLink />.
             </p>
           )}
         </section>
@@ -123,40 +115,40 @@ export default function Index() {
 }
 
 function CreateRoutesLink() {
+const t = useTranslations("storefront-welcome");
+
   return (
     <a
       target="_blank"
       rel="norefferer noopener"
       href="https://shopify.dev/docs/custom-storefronts/hydrogen/building/begin-development#step-4-create-a-route"
-    >
-      creating routes
-    </a>
+    >{t('links.creating-routes')}</a>
   );
 }
 
 function ErrorPage() {
+const t = useTranslations("storefront-welcome");
+
   return (
     <>
       <Layout shopName="Hydrogen">
         <HydrogenLogoBaseBW />
-        <h1>Hello, Hydrogen</h1>
-        <p>Welcome to your new custom storefront</p>
+        <h1>{t('error.fallback-greeting')}</h1>
+        <p>{t('error.fallback-welcome')}</p>
         <section className="Banner ErrorBanner">
           <div>
             <IconError />
-            <h2>There&rsquo;s a problem with your storefront</h2>
+            <h2>{t('error.storefront-problem-title')}</h2>
           </div>
           <p>
-            Check your domain and API token in your <code>.env</code> file.
-            Learn more about{` `}
-            <a
-              target="_blank"
-              rel="norefferer noopener"
-              href="https://shopify.dev/docs/custom-storefronts/hydrogen/environment-variables"
-            >
-              editing environment variables
-            </a>
-            .
+            {t.rich('error.domain-token-check-instructions', {
+              component0: (chunks) => <code>{chunks}</code>,
+              component1: (chunks) => <a
+                target="_blank"
+                rel="norefferer noopener"
+                href="https://shopify.dev/docs/custom-storefronts/hydrogen/environment-variables"
+              >{chunks}</a>
+            })}
           </p>
         </section>
         <ResourcesLinks />
@@ -166,67 +158,57 @@ function ErrorPage() {
 }
 
 function ResourcesLinks() {
+const t = useTranslations("storefront-welcome");
+
   return (
     <>
       <section className="Links">
-        <h2>Start building</h2>
+        <h2>{t('sections.start-building-title')}</h2>
         <ul>
           <li>
             <a
               target="_blank"
               rel="norefferer noopener"
               href="https://shopify.dev/custom-storefronts/hydrogen/building/collection-page"
-            >
-              Collection template
-            </a>
+            >{t('links.collection-template')}</a>
           </li>
           <li>
             <a
               target="_blank"
               rel="norefferer noopener"
               href="https://shopify.dev/custom-storefronts/hydrogen/building/product-details-page"
-            >
-              Product template
-            </a>
+            >{t('links.product-template')}</a>
           </li>
           <li>
             <a
               target="_blank"
               rel="norefferer noopener"
               href="https://shopify.dev/custom-storefronts/hydrogen/building/cart"
-            >
-              Cart
-            </a>
+            >{t('links.cart')}</a>
           </li>
         </ul>
-        <h2>Resources</h2>
+        <h2>{t('sections.resources-title')}</h2>
         <ul>
           <li>
             <a
               target="_blank"
               rel="norefferer noopener"
               href="https://shopify.dev/custom-storefronts/hydrogen"
-            >
-              Hydrogen docs
-            </a>
+            >{t('links.hydrogen-docs')}</a>
           </li>
           <li>
             <a
               target="_blank"
               rel="norefferer noopener"
               href="https://shopify.dev/custom-storefronts/hydrogen/project-structure"
-            >
-              Remix and project structure
-            </a>
+            >{t('links.remix-project-structure')}</a>
           </li>
           <li>
             <a
               target="_blank"
               rel="norefferer noopener"
               href="https://shopify.dev/custom-storefronts/hydrogen/data-fetching/fetch-data"
-            >
-              Data queries and fetching
-            </a>
+            >{t('links.data-queries-fetching')}</a>
           </li>
         </ul>
       </section>
@@ -241,11 +223,13 @@ function Layout({
   shopName: string;
   children: React.ReactNode;
 }) {
+const t = useTranslations("storefront-welcome");
+
   return (
     <>
       <header>
         <h1>{shopName?.toUpperCase()}</h1>
-        <p>&nbsp;Dev Mode&nbsp;</p>
+        <p>{t('layout.dev-mode-badge')}</p>
         <nav>
           <a
             target="_blank"
@@ -270,9 +254,7 @@ function Layout({
             href="https://shopify.com"
             target="_blank"
             rel="noreferrer noopener"
-          >
-            Powered by Shopify
-          </a>
+          >{t('footer.powered-by-shopify')}</a>
         </div>
       </footer>
     </>

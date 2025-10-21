@@ -1,3 +1,4 @@
+import { useTranslations } from "next-intl";
 import {Await, useLoaderData} from 'react-router';
 import type {Route} from './+types/($locale)._index';
 import {Suspense} from 'react';
@@ -94,10 +95,12 @@ function RecommendedProducts({
 }: {
   products: Promise<RecommendedProductsQuery | null>;
 }) {
+const t = useTranslations("homepage-index");
+
   return (
     <div className="recommended-products">
-      <h2>Recommended Products</h2>
-      <Suspense fallback={<div>Loading...</div>}>
+      <h2>{t('sections.recommended-products-heading')}</h2>
+      <Suspense fallback={<div>{t('loading.products')}</div>}>
         <Await resolve={products}>
           {(response) => (
             <div className="recommended-products-grid">
