@@ -1,3 +1,4 @@
+import { useTranslations } from "next-intl";
 import {Link, useNavigate} from 'react-router';
 import {type MappedProductOptions} from '@shopify/hydrogen';
 import type {
@@ -15,6 +16,8 @@ export function ProductForm({
   productOptions: MappedProductOptions[];
   selectedVariant: ProductFragment['selectedOrFirstAvailableVariant'];
 }) {
+const t = useTranslations("product-form");
+
   const navigate = useNavigate();
   const {open} = useAside();
   return (
@@ -118,7 +121,9 @@ export function ProductForm({
             : []
         }
       >
-        {selectedVariant?.availableForSale ? 'Add to cart' : 'Sold out'}
+        {t('buttons.add-to-cart', { 
+          availableForSale: selectedVariant?.availableForSale 
+        })}
       </AddToCartButton>
     </div>
   );

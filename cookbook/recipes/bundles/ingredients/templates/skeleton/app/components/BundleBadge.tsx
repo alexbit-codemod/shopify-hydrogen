@@ -1,4 +1,7 @@
+import { useTranslations } from "next-intl";
 export function BundleBadge() {
+const t = useTranslations("bundle-badge");
+
   return (
     <div
       style={{
@@ -10,8 +13,6 @@ export function BundleBadge() {
         top: '1rem',
         right: '1rem',
       }}
-    >
-      BUNDLE
-    </div>
+    >{t('labels.bundle')}</div>
   );
 }

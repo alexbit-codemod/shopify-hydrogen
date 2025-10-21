@@ -1,0 +1,17 @@
+{
+  "forms": {
+    "placeholders": {
+      "first-name": "First name",
+      "last-name": "Last name",
+      "company": "Company",
+      "address-line-1": "Address line 1*",
+      "address-line-2": "Address line 2",
+      "city": "City",
+      "state-province": "State / Province",
+      "zip-postal": "Zip / Postal Code",
+      "country": "Country",
+      "order-number": "Order #",
+      "confirmation-number": "Confirmation #"
+    }
+  }
+}

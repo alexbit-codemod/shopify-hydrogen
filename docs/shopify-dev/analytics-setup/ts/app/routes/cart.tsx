@@ -1,3 +1,4 @@
+import { useTranslations } from "next-intl";
 import {type MetaFunction, useLoaderData} from '@remix-run/react';
 import type {CartQueryDataReturn} from '@shopify/hydrogen';
 import {CartForm, Analytics} from '@shopify/hydrogen';
@@ -101,11 +102,13 @@ export async function loader({context}: LoaderFunctionArgs) {
 }
 
 export default function Cart() {
+const t = useTranslations("cart-page");
+
   const cart = useLoaderData<typeof loader>();
 
   return (
     <div className="cart">
-      <h1>Cart</h1>
+      <h1>{t('headings.page-title')}</h1>
       <CartMain layout="page" cart={cart} />
       {/* [START cart] */}
       <Analytics.CartView />

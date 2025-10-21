@@ -1,3 +1,4 @@
+import { useTranslations } from "next-intl";
 import {useLoaderData} from 'react-router';
 import {Link} from '~/components/Link';
 import type {Route} from './+types/($locale).collections._index';
@@ -44,11 +45,13 @@ function loadDeferredData({context}: Route.LoaderArgs) {
 }
 
 export default function Collections() {
+const t = useTranslations("collections-listing-page");
+
   const {collections} = useLoaderData<typeof loader>();
 
   return (
     <div className="collections">
-      <h1>Collections</h1>
+      <h1>{t('headings.page-title')}</h1>
       <PaginatedResourceSection<CollectionFragment>
         connection={collections}
         resourcesClassName="collections-grid"

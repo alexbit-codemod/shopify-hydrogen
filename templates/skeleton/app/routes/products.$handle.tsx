@@ -1,3 +1,4 @@
+import { useTranslations } from "next-intl";
 import {
   redirect,
   useLoaderData,
@@ -84,6 +85,8 @@ function loadDeferredData({context, params}: Route.LoaderArgs) {
 }
 
 export default function Product() {
+const t = useTranslations("product-detail-page");
+
   const {product} = useLoaderData<typeof loader>();
 
   // Optimistically selects a variant with given available variant information
@@ -121,7 +124,7 @@ export default function Product() {
         <br />
         <br />
         <p>
-          <strong>Description</strong>
+          <strong>{t('labels.description')}</strong>
         </p>
         <br />
         <div dangerouslySetInnerHTML={{__html: descriptionHtml}} />

@@ -1,3 +1,4 @@
+import { useTranslations } from "next-intl";
 import {Money, Image} from '@shopify/hydrogen';
 import {Link} from 'react-router';
 import type {SectionFeaturedProductsFragment} from 'storefrontapi.generated';
@@ -5,6 +6,8 @@ import type {SectionFeaturedProductsFragment} from 'storefrontapi.generated';
 export function SectionFeaturedProducts(
   props: SectionFeaturedProductsFragment,
 ) {
+const t = useTranslations("section-featured-products");
+
   const {heading, body, products, withProductPrices} = props;
   return (
     <section>
@@ -34,7 +37,7 @@ export function SectionFeaturedProducts(
                 <h5 style={{marginBottom: '.5rem'}}>{title}</h5>
                 {withProductPrices && (
                   <small style={{display: 'flex', marginTop: '.5rem'}}>
-                    <span>From</span> &nbsp;
+                    <span>{t('pricing.from-label')}</span> &nbsp;
                     <Money data={priceRange.minVariantPrice} />
                   </small>
                 )}

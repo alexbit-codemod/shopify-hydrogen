@@ -1,3 +1,4 @@
+import { useTranslations } from "next-intl";
 // This file is the root of every virtual route tree.
 // It does not affect the routes from the user app.
 
@@ -22,6 +23,8 @@ export const links: LinksFunction = () => {
 };
 
 export default function App() {
+const t = useTranslations("virtual-root-layout");
+
   const nonce = useNonce();
   return (
     <html lang="en">
@@ -29,7 +32,7 @@ export default function App() {
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width,initial-scale=1" />
         <link rel="stylesheet" href={styles}></link>
-        <title>Hydrogen</title>
+        <title>{t('app.title')}</title>
         <meta
           name="description"
           content="A custom storefront powered by Hydrogen"
@@ -49,6 +52,8 @@ export default function App() {
 }
 
 export function ErrorBoundary() {
+const t = useTranslations("virtual-root-layout");
+
   const error = useRouteError();
   let errorMessage = 'Unknown error';
   let errorStatus = 500;
@@ -63,7 +68,7 @@ export function ErrorBoundary() {
   return (
     <VirtualLayout>
       <div className="route-error">
-        <h1>Please report this error</h1>
+        <h1>{t('errors.report-request')}</h1>
         <h2>{errorStatus}</h2>
         {errorMessage && (
           <fieldset>

@@ -1,5 +1,6 @@
 import {Await, Link} from 'react-router';
 import {Suspense, useId} from 'react';
+import { useTranslations } from "next-intl";
 import type {
   CartApiQueryFragment,
   FooterQuery,
@@ -70,9 +71,10 @@ function CartAside({cart}: {cart: PageLayoutProps['cart']}) {
 }
 
 function SearchAside() {
+  const t = useTranslations("search");
   const queriesDatalistId = useId();
   return (
-    <Aside type="search" heading="SEARCH">
+    <Aside type="search" heading={t('heading')}>
       <div className="predictive-search">
         <br />
         <SearchFormPredictive>
@@ -82,13 +84,13 @@ function SearchAside() {
                 name="q"
                 onChange={fetchResults}
                 onFocus={fetchResults}
-                placeholder="Search"
+                placeholder={t('placeholder')}
                 ref={inputRef}
                 type="search"
                 list={queriesDatalistId}
               />
               &nbsp;
-              <button onClick={goToSearch}>Search</button>
+              <button onClick={goToSearch}>{t('button')}</button>
             </>
           )}
         </SearchFormPredictive>

@@ -1,3 +1,4 @@
+import { useTranslations } from "next-intl";
 import type {CartApiQueryFragment} from 'storefrontapi.generated';
 import type {CartLayout} from '~/components/CartMain';
 import {CartForm, Money, type OptimisticCart} from '@shopify/hydrogen';
@@ -11,14 +12,16 @@ type CartSummaryProps = {
 };
 
 export function CartSummary({cart, layout}: CartSummaryProps) {
+const t = useTranslations("cart-summary");
+
   const className =
     layout === 'page' ? 'cart-summary-page' : 'cart-summary-aside';
 
   return (
     <div aria-labelledby="cart-summary" className={className}>
-      <h4>Totals</h4>
+      <h4>{t('headings.totals')}</h4>
       <dl className="cart-subtotal">
-        <dt>Subtotal</dt>
+        <dt>{t('labels.subtotal')}</dt>
         <dd>
           {cart?.cost?.subtotalAmount?.amount ? (
             <Money data={cart?.cost?.subtotalAmount} />
@@ -35,12 +38,14 @@ export function CartSummary({cart, layout}: CartSummaryProps) {
 }
 
 function CartCheckoutActions({checkoutUrl}: {checkoutUrl?: string}) {
+const t = useTranslations("cart-summary");
+
   if (!checkoutUrl) return null;
 
   return (
     <div>
       <a href={checkoutUrl} target="_self">
-        <p>Continue to Checkout &rarr;</p>
+        <p>{t('buttons.continue-to-checkout')}</p>
       </a>
       <br />
     </div>
@@ -52,6 +57,9 @@ function CartDiscounts({
 }: {
   discountCodes?: CartApiQueryFragment['discountCodes'];
 }) {
+const t = useTranslations("cart-summary");
+const common = useTranslations("common");
+
   const codes: string[] =
     discountCodes
       ?.filter((discount) => discount.applicable)
@@ -62,12 +70,12 @@ function CartDiscounts({
       {/* Have existing discount, display it with a remove option */}
       <dl hidden={!codes.length}>
         <div>
-          <dt>Discount(s)</dt>
+          <dt>{common('table-headers.discounts')}</dt>
           <UpdateDiscountForm>
             <div className="cart-discount">
               <code>{codes?.join(', ')}</code>
               &nbsp;
-              <button>Remove</button>
+              <button>{common('actions.remove')}</button>
             </div>
           </UpdateDiscountForm>
         </div>
@@ -76,9 +84,9 @@ function CartDiscounts({
       {/* Show an input to apply a discount */}
       <UpdateDiscountForm discountCodes={codes}>
         <div>
-          <input type="text" name="discountCode" placeholder="Discount code" />
+          <input type="text" name="discountCode" placeholder={t('placeholders.discount-code')} />
           &nbsp;
-          <button type="submit">Apply</button>
+          <button type="submit">{common('actions.apply')}</button>
         </div>
       </UpdateDiscountForm>
     </div>
@@ -110,6 +118,9 @@ function CartGiftCard({
 }: {
   giftCardCodes: CartApiQueryFragment['appliedGiftCards'] | undefined;
 }) {
+const t = useTranslations("cart-summary");
+const common = useTranslations("common");
+
   const appliedGiftCardCodes = useRef<string[]>([]);
   const giftCardCodeInput = useRef<HTMLInputElement>(null);
   const giftCardAddFetcher = useFetcher({key: 'gift-card-add'});
@@ -133,7 +144,7 @@ function CartGiftCard({
       {/* Display applied gift cards with individual remove buttons */}
       {giftCardCodes && giftCardCodes.length > 0 && (
         <dl>
-          <dt>Applied Gift Card(s)</dt>
+          <dt>{t('labels.applied-gift-cards')}</dt>
           {giftCardCodes.map((giftCard) => (
             <RemoveGiftCardForm key={giftCard.id} giftCardId={giftCard.id}>
               <div className="cart-discount">
@@ -141,7 +152,7 @@ function CartGiftCard({
                 &nbsp;
                 <Money data={giftCard.amountUsed} />
                 &nbsp;
-                <button type="submit">Remove</button>
+                <button type="submit">{common('actions.remove')}</button>
               </div>
             </RemoveGiftCardForm>
           ))}
@@ -158,13 +169,11 @@ function CartGiftCard({
           <input
             type="text"
             name="giftCardCode"
-            placeholder="Gift card code"
+            placeholder={t('placeholders.gift-card-code')}
             ref={giftCardCodeInput}
           />
           &nbsp;
-          <button type="submit" disabled={giftCardAddFetcher.state !== 'idle'}>
-            Apply
-          </button>
+          <button type="submit" disabled={giftCardAddFetcher.state !== 'idle'}>{common('actions.apply')}</button>
         </div>
       </UpdateGiftCardForm>
     </div>

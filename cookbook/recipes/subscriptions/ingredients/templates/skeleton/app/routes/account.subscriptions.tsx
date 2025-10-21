@@ -1,3 +1,4 @@
+import { useTranslations } from "next-intl";
 import type {
   SubscriptionBillingPolicyFragment,
   SubscriptionDiscountFragmentFragment,
@@ -75,6 +76,8 @@ export async function action({request, context}: Route.ActionArgs) {
 }
 
 export default function AccountProfile() {
+const t = useTranslations("account-subscriptions-page");
+
   const action = useActionData<ActionResponse>();
 
   const {subscriptions} = useLoaderData<typeof loader>();
@@ -83,7 +86,7 @@ export default function AccountProfile() {
 
   return (
     <div className="account-profile">
-      <h2>My subscriptions</h2>
+      <h2>{t('headings.my-subscriptions')}</h2>
       {action?.error ? (
         <p>
           <mark>
@@ -105,8 +108,7 @@ export default function AccountProfile() {
                       <div key={line.id}>{line.name}</div>
                     ))}
                   </div>
-                  <div>
-                    Every{' '}
+                  <div>{t('labels.billing-frequency-prefix')}
                     <SubscriptionInterval
                       billingPolicy={subscription.billingPolicy}
                     />
@@ -144,7 +146,7 @@ export default function AccountProfile() {
                         value={subscription.id}
                       />
                       <button type="submit" disabled={isBeingCancelled}>
-                        {isBeingCancelled ? 'Canceling' : 'Cancel subscription'}
+                        {t('buttons.cancel-subscription', { isBeingCancelled })}
                       </button>
                     </fetcher.Form>
                   )}

@@ -1,3 +1,4 @@
+import { useTranslations } from "next-intl";
 import {redirect, useLoaderData} from 'react-router';
 import type {Route} from './+types/($locale).account.orders.$id';
 import {Money, Image} from '@shopify/hydrogen';
@@ -73,6 +74,8 @@ export async function loader({params, context}: Route.LoaderArgs) {
 }
 
 export default function OrderRoute() {
+const t = useTranslations("account-order-details");
+
   const {
     order,
     lineItems,
@@ -82,17 +85,17 @@ export default function OrderRoute() {
   } = useLoaderData<typeof loader>();
   return (
     <div className="account-order">
-      <h2>Order {order.name}</h2>
-      <p>Placed on {new Date(order.processedAt!).toDateString()}</p>
+      <h2>{t('headings.order-title', { "orderName": order.name })}</h2>
+      <p>{t('labels.order-date', { orderDate: new Date(order.processedAt!).toDateString() })}</p>
       <br />
       <div>
         <table>
           <thead>
             <tr>
-              <th scope="col">Product</th>
-              <th scope="col">Price</th>
-              <th scope="col">Quantity</th>
-              <th scope="col">Total</th>
+              <th scope="col">{t('table.headers.product')}</th>
+              <th scope="col">{t('table.headers.price')}</th>
+              <th scope="col">{t('table.headers.quantity')}</th>
+              <th scope="col">{t('table.headers.total')}</th>
             </tr>
           </thead>
           <tbody>
@@ -108,14 +111,14 @@ export default function OrderRoute() {
               discountPercentage) && (
               <tr>
                 <th scope="row" colSpan={3}>
-                  <p>Discounts</p>
+                  <p>{t('table.footers.discounts-label')}</p>
                 </th>
                 <th scope="row">
-                  <p>Discounts</p>
+                  <p>{t('table.footers.discounts-header')}</p>
                 </th>
                 <td>
                   {discountPercentage ? (
-                    <span>-{discountPercentage}% OFF</span>
+                    <span>{t('discounts.percentage-off', { "discountPercentage": discountPercentage })}</span>
                   ) : (
                     discountValue && <Money data={discountValue!} />
                   )}
@@ -124,32 +127,28 @@ export default function OrderRoute() {
             )}
             <tr>
               <th scope="row" colSpan={3}>
-                <p>Subtotal</p>
+                <p>{t('table.footers.subtotal-label')}</p>
               </th>
               <th scope="row">
-                <p>Subtotal</p>
+                <p>{t('table.footers.subtotal-header')}</p>
               </th>
               <td>
                 <Money data={order.subtotal!} />
               </td>
             </tr>
             <tr>
-              <th scope="row" colSpan={3}>
-                Tax
-              </th>
+              <th scope="row" colSpan={3}>{t('table.footers.tax-label')}</th>
               <th scope="row">
-                <p>Tax</p>
+                <p>{t('table.footers.tax-header')}</p>
               </th>
               <td>
                 <Money data={order.totalTax!} />
               </td>
             </tr>
             <tr>
-              <th scope="row" colSpan={3}>
-                Total
-              </th>
+              <th scope="row" colSpan={3}>{t('table.footers.total-label')}</th>
               <th scope="row">
-                <p>Total</p>
+                <p>{t('table.footers.total-header')}</p>
               </th>
               <td>
                 <Money data={order.totalPrice!} />
@@ -158,7 +157,7 @@ export default function OrderRoute() {
           </tfoot>
         </table>
         <div>
-          <h3>Shipping Address</h3>
+          <h3>{t('sections.shipping-address')}</h3>
           {order?.shippingAddress ? (
             <address>
               <p>{order.shippingAddress.name}</p>
@@ -174,9 +173,9 @@ export default function OrderRoute() {
               )}
             </address>
           ) : (
-            <p>No shipping address defined</p>
+            <p>{t('messages.no-shipping-address')}</p>
           )}
-          <h3>Status</h3>
+          <h3>{t('sections.status')}</h3>
           <div>
             <p>{fulfillmentStatus}</p>
           </div>
@@ -184,9 +183,7 @@ export default function OrderRoute() {
       </div>
       <br />
       <p>
-        <a target="_blank" href={order.statusPageUrl} rel="noreferrer">
-          View Order Status →
-        </a>
+        <a target="_blank" href={order.statusPageUrl} rel="noreferrer">{t('links.view-order-status')}</a>
       </p>
     </div>
   );
