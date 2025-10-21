@@ -1,3 +1,4 @@
+import { useTranslations } from "next-intl";
 import type {CustomerFragment} from 'customer-accountapi.generated';
 import type {CustomerUpdateInput} from '@shopify/hydrogen/customer-account-api-types';
 import {CUSTOMER_UPDATE_MUTATION} from '~/graphql/customer-account/CustomerUpdateMutation';
@@ -80,6 +81,8 @@ export async function action({request, context}: Route.ActionArgs) {
 }
 
 export default function AccountProfile() {
+const t = useTranslations("account-profile");
+
   const account = useOutletContext<{customer: CustomerFragment}>();
   const {state} = useNavigation();
   const action = useActionData<ActionResponse>();
@@ -87,30 +90,30 @@ export default function AccountProfile() {
 
   return (
     <div className="account-profile">
-      <h2>My profile</h2>
+      <h2>{t('headings.my-profile')}</h2>
       <br />
       <Form method="PUT">
-        <legend>Personal information</legend>
+        <legend>{t('forms.personal-information')}</legend>
         <fieldset>
-          <label htmlFor="firstName">First name</label>
+          <label htmlFor="firstName">{t('labels.first-name')}</label>
           <input
             id="firstName"
             name="firstName"
             type="text"
             autoComplete="given-name"
-            placeholder="First name"
-            aria-label="First name"
+            placeholder={t('placeholders.first-name')}
+            aria-label={t('labels.first-name')}
             defaultValue={customer.firstName ?? ''}
             minLength={2}
           />
-          <label htmlFor="lastName">Last name</label>
+          <label htmlFor="lastName">{t('labels.last-name')}</label>
           <input
             id="lastName"
             name="lastName"
             type="text"
             autoComplete="family-name"
-            placeholder="Last name"
-            aria-label="Last name"
+            placeholder={t('placeholders.last-name')}
+            aria-label={t('labels.last-name')}
             defaultValue={customer.lastName ?? ''}
             minLength={2}
           />
@@ -125,7 +128,7 @@ export default function AccountProfile() {
           <br />
         )}
         <button type="submit" disabled={state !== 'idle'}>
-          {state !== 'idle' ? 'Updating' : 'Update'}
+          {t('buttons.update-profile', { state: state !== 'idle' ? 'updating' : 'idle' })}
         </button>
       </Form>
     </div>

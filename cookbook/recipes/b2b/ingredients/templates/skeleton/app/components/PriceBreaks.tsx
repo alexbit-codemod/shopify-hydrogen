@@ -1,3 +1,4 @@
+import { useTranslations } from "next-intl";
 import {Money} from '@shopify/hydrogen';
 import type {MoneyV2} from '@shopify/hydrogen/storefront-api-types';
 
@@ -11,14 +12,16 @@ export type PriceBreaksProps = {
 };
 
 export function PriceBreaks({priceBreaks}: PriceBreaksProps) {
+const t = useTranslations("price-breaks");
+
   return (
     <>
-      <h4>Volume Pricing</h4>
+      <h4>{t('headings.volume-pricing')}</h4>
       <table className="rule-table">
         <thead>
           <tr>
-            <th className="table-haeading">Minimum Quantity</th>
-            <th className="table-haeading">Unit Price</th>
+            <th className="table-haeading">{t('table.headers.minimum-quantity')}</th>
+            <th className="table-haeading">{t('table.headers.unit-price')}</th>
           </tr>
         </thead>
         <tbody>

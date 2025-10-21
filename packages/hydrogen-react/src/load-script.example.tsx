@@ -1,7 +1,10 @@
+import { useTranslations } from "next-intl";
 import React, {useEffect} from 'react';
 import {useLoadScript} from '@shopify/hydrogen-react';
 
 export default function Homepage() {
+const t = useTranslations("load-script-example");
+
   const scriptStatus = useLoadScript('https://some-cdn.com/some-script.js');
 
   useEffect(() => {
@@ -10,5 +13,5 @@ export default function Homepage() {
     }
   }, [scriptStatus]);
 
-  return <div>{scriptStatus === 'done' && <p>Script loaded!</p>}</div>;
+  return <div>{scriptStatus === 'done' && <p>{t('messages.script-loaded')}</p>}</div>;
 }

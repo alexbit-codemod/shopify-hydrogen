@@ -1,3 +1,4 @@
+import { useTranslations } from "next-intl";
 import {type LoaderFunctionArgs} from '@shopify/remix-oxygen';
 import {Link} from 'react-router';
 import {CartForm, useOptimisticCart} from '@shopify/hydrogen';
@@ -12,10 +13,12 @@ export async function loader({context}: LoaderFunctionArgs) {
 
 // The cart component renders each line item in the cart.
 export function Cart({cart: originalCart}: {cart: Cart}) {
+const t = useTranslations("optimistic-cart-example");
+
   // `useOptimisticCart` adds optimistic line items to the cart.
   // These line items are displayed in the cart until the server responds.
   const cart = useOptimisticCart(originalCart);
-  if (!cart?.lines?.nodes?.length) return <p>Nothing in cart</p>;
+  if (!cart?.lines?.nodes?.length) return <p>{t('messages.empty-cart')}</p>;
 
   return cart.lines.nodes.map((line) => (
     <div key={line.id}>
@@ -29,9 +32,7 @@ export function Cart({cart: originalCart}: {cart: Cart}) {
       >
         {/* Each line item has an `isOptimistic` property. Optimistic line items
         should have actions disabled */}
-        <button type="submit" disabled={!!line.isOptimistic}>
-          Remove
-        </button>
+        <button type="submit" disabled={!!line.isOptimistic}>{t('buttons.remove-item')}</button>
       </CartForm>
     </div>
   ));

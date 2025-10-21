@@ -1,16 +1,16 @@
+import { useTranslations } from "next-intl";
 import {CartCost} from '@shopify/hydrogen-react';
 
 export default function CartTotals() {
+const t = useTranslations("cart-cost-example");
+
   return (
     <>
-      <div>
-        Subtotal: <CartCost amountType="subtotal" />
+      <div>{t('labels.subtotal')}<CartCost amountType="subtotal" />
       </div>
-      <div>
-        Tax: <CartCost amountType="tax" />
+      <div>{t('labels.tax')}<CartCost amountType="tax" />
       </div>
-      <div>
-        Total: <CartCost />
+      <div>{t('labels.total')}<CartCost />
       </div>
     </>
   );

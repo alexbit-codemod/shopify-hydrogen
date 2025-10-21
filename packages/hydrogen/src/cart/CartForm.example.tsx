@@ -1,3 +1,4 @@
+import { useTranslations } from "next-intl";
 import {type ActionFunctionArgs, data} from 'react-router';
 import {
   type CartQueryDataReturn,
@@ -7,6 +8,8 @@ import {
 import invariant from 'tiny-invariant';
 
 export default function Cart() {
+const t = useTranslations("cart-form-example");
+
   return (
     <CartForm
       action={CartForm.ACTIONS.LinesUpdate}
@@ -20,7 +23,7 @@ export default function Cart() {
         other: 'data',
       }}
     >
-      <button>Quantity up</button>
+      <button>{t('buttons.quantity-increase')}</button>
     </CartForm>
   );
 }

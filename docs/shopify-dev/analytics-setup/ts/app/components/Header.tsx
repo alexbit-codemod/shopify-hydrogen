@@ -1,3 +1,4 @@
+import { useTranslations } from "next-intl";
 import {Suspense} from 'react';
 import {Await, NavLink, useAsyncValue} from '@remix-run/react';
 import {
@@ -51,6 +52,8 @@ export function HeaderMenu({
   viewport: Viewport;
   publicStoreDomain: HeaderProps['publicStoreDomain'];
 }) {
+const t = useTranslations("header-navigation");
+
   const className = `header-menu-${viewport}`;
   const {close} = useAside();
 
@@ -63,9 +66,7 @@ export function HeaderMenu({
           prefetch="intent"
           style={activeLinkStyle}
           to="/"
-        >
-          Home
-        </NavLink>
+        >{t('navigation.home')}</NavLink>
       )}
       {(menu || FALLBACK_HEADER_MENU).items.map((item) => {
         if (!item.url) return null;
@@ -103,9 +104,9 @@ function HeaderCtas({
     <nav className="header-ctas" role="navigation">
       <HeaderMenuMobileToggle />
       <NavLink prefetch="intent" to="/account" style={activeLinkStyle}>
-        <Suspense fallback="Sign in">
-          <Await resolve={isLoggedIn} errorElement="Sign in">
-            {(isLoggedIn) => (isLoggedIn ? 'Account' : 'Sign in')}
+        <Suspense fallback={t('auth.sign-in')}>
+          <Await resolve={isLoggedIn} errorElement={t('auth.sign-in')}>
+            {(isLoggedIn) => (isLoggedIn ? t('auth.account') : t('auth.sign-in'))}
           </Await>
         </Suspense>
       </NavLink>
@@ -128,15 +129,17 @@ function HeaderMenuMobileToggle() {
 }
 
 function SearchToggle() {
+const t = useTranslations("header-navigation");
+
   const {open} = useAside();
   return (
-    <button className="reset" onClick={() => open('search')}>
-      Search
-    </button>
+    <button className="reset" onClick={() => open('search')}>{t('actions.search')}</button>
   );
 }
 
 function CartBadge({count}: {count: number | null}) {
+const t = useTranslations("header-navigation");
+
   const {open} = useAside();
   {/* [START cartview] */}
   const {publish, shop, cart, prevCart} = useAnalytics();
@@ -157,8 +160,7 @@ function CartBadge({count}: {count: number | null}) {
         } as CartViewPayload);
         {/* [END cartview] */}
       }}
-    >
-      Cart {count === null ? <span>&nbsp;</span> : count}
+    >{t('cart.label')} {count === null ? <span>&nbsp;</span> : count}
     </a>
   );
 }

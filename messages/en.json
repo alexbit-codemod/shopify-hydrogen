@@ -1,0 +1,252 @@
+{
+  "policy-detail": {
+    "navigation": {
+      "back-to-policies": "← Back to Policies"
+    }
+  },
+  "blogs-index": {
+    "headings": {
+      "page-title": "Blogs"
+    }
+  },
+  "account-profile": {
+    "headings": {
+      "my-profile": "My profile"
+    },
+    "forms": {
+      "personal-information": "Personal information"
+    },
+    "labels": {
+      "first-name": "First name",
+      "last-name": "Last name"
+    },
+    "placeholders": {
+      "first-name": "First name",
+      "last-name": "Last name"
+    },
+    "buttons": {
+      "update-profile": "{state, select, updating {Updating} other {Update}}"
+    }
+  },
+  "homepage": {
+    "sections": {
+      "recommended-products-heading": "Recommended Products"
+    },
+    "loading": {
+      "products": "Loading..."
+    }
+  },
+  "page-layout": {
+    "cart": {
+      "loading-message": "Loading cart ..."
+    },
+    "search": {
+      "button-label": "Search",
+      "input-placeholder": "Search",
+      "loading-message": "Loading...",
+      "view-all-results": "\"View all results for <component0></component0>\""
+    }
+  },
+  "cart-line-item": {
+    "labels": {
+      "quantity-display": "Quantity: {quantity}  "
+    },
+    "buttons": {
+      "remove": "Remove",
+      "decrease-quantity": "Decrease quantity",
+      "increase-quantity": "Increase quantity"
+    }
+  },
+  "storefront-welcome": {
+    "greetings": {
+      "hello-shop": "Hello, {shopName}"
+    },
+    "headings": {
+      "welcome-message": "Welcome to your new custom storefront"
+    },
+    "banners": {
+      "action-title": "{configDone, select, true {Create your first route} other {Configure storefront token}}",
+      "no-home-route-description": "You're seeing this because you don't have a home route in your project yet.",
+      "setup-instructions-with-link": "Run <component0>npx shopify hydrogen setup</component0> to scaffold standard Shopify routes. Learn more about ",
+      "no-token-description": "You're seeing this because you have not yet configured your storefront token.",
+      "token-setup-instructions": "To link your store, run <component0>npx shopify hydrogen link && npx shopify hydrogen env pull</component0>. Then, run <component1>npx shopify hydrogen setup</component1> to scaffold standard Shopify routes.",
+      "environment-variables-link-text": "Learn more about <component0>editing environment variables</component0>"
+    },
+    "links": {
+      "creating-routes": "creating routes",
+      "collection-template": "Collection template",
+      "product-template": "Product template",
+      "cart": "Cart",
+      "hydrogen-docs": "Hydrogen docs",
+      "remix-project-structure": "Remix and project structure",
+      "data-queries-fetching": "Data queries and fetching"
+    },
+    "error": {
+      "fallback-greeting": "Hello, Hydrogen",
+      "fallback-welcome": "Welcome to your new custom storefront",
+      "storefront-problem-title": "There’s a problem with your storefront",
+      "domain-token-check-instructions": "Check your domain and API token in your <component0>.env</component0> file. Learn more about <component1>editing environment variables</component1> ."
+    },
+    "sections": {
+      "start-building-title": "Start building",
+      "resources-title": "Resources"
+    },
+    "layout": {
+      "dev-mode-badge": "&nbsp;Dev Mode&nbsp;"
+    },
+    "footer": {
+      "powered-by-shopify": "Powered by Shopify"
+    }
+  },
+  "icon-discard": {
+    "accessibility": {
+      "clear-action": "Clear"
+    }
+  },
+  "pagination-example": {
+    "navigation": {
+      "previous": "Previous",
+      "next": "Next"
+    }
+  },
+  "optimistic-cart-example": {
+    "messages": {
+      "empty-cart": "Nothing in cart"
+    },
+    "buttons": {
+      "remove-item": "Remove"
+    }
+  },
+  "cart-form-example": {
+    "buttons": {
+      "quantity-increase": "Quantity up"
+    }
+  },
+  "analytics-custom-view-example": {
+    "headings": {
+      "promotion-page": "Promotion page"
+    }
+  },
+  "load-script-example": {
+    "messages": {
+      "script-loaded": "Script loaded!"
+    }
+  },
+  "cart-cost-example": {
+    "labels": {
+      "subtotal": "Subtotal:",
+      "tax": "Tax:",
+      "total": "Total:"
+    }
+  },
+  "product-detail": {
+    "labels": {
+      "description": "Description"
+    }
+  },
+  "header-navigation": {
+    "navigation": {
+      "home": "Home"
+    },
+    "actions": {
+      "search": "Search"
+    },
+    "cart": {
+      "label": "Cart"
+    },
+    "auth": {
+      "sign-in": "Sign in",
+      "account": "Account"
+    }
+  },
+  "account-password-reset": {
+    "headings": {
+      "reset-password": "Reset Password."
+    },
+    "descriptions": {
+      "enter-new-password": "Enter a new password for your account."
+    },
+    "labels": {
+      "password": "Password",
+      "confirm-password": "Re-enter password"
+    },
+    "placeholders": {
+      "password": "Password",
+      "confirm-password": "Re-enter password"
+    },
+    "buttons": {
+      "reset": "Reset"
+    },
+    "links": {
+      "back-to-login": "Back to login →"
+    }
+  },
+  "edit-route-component": {
+    "buttons": {
+      "edit-route": "Edit Route"
+    }
+  },
+  "policy-page": {
+    "navigation": {
+      "back-to-policies": "← Back to Policies"
+    }
+  },
+  "blogs-listing": {
+    "headings": {
+      "page-title": "Blogs"
+    }
+  },
+  "account-profile-edit": {
+    "headings": {
+      "page-title": "My profile"
+    },
+    "forms": {
+      "personal-information-legend": "Personal information",
+      "first-name-label": "First name",
+      "first-name-placeholder": "First name",
+      "last-name-label": "Last name",
+      "last-name-placeholder": "Last name"
+    },
+    "buttons": {
+      "update-profile": "{state, select, updating {Updating} other {Update}}"
+    }
+  },
+  "homepage-index": {
+    "sections": {
+      "recommended-products-heading": "Recommended Products"
+    },
+    "loading": {
+      "products": "Loading..."
+    }
+  },
+  "account-activation": {
+    "headings": {
+      "activate-account": "Activate Account."
+    },
+    "descriptions": {
+      "create-password": "Create your password to activate your account."
+    },
+    "labels": {
+      "password": "Password",
+      "password-confirm": "Re-enter password"
+    },
+    "placeholders": {
+      "password": "Password",
+      "password-confirm": "Re-enter password"
+    },
+    "buttons": {
+      "save": "Save"
+    }
+  },
+  "price-breaks": {
+    "headings": {
+      "volume-pricing": "Volume Pricing"
+    },
+    "table": {
+      "headers": {
+        "minimum-quantity": "Minimum Quantity",
+        "unit-price": "Unit Price"
+      }
+    }
+  }
+}
