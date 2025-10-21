@@ -1,3 +1,4 @@
+import { useTranslations } from "next-intl";
 import {useLoaderData, Link} from 'react-router';
 import type {Route} from './+types/policies._index';
 import type {PoliciesQuery, PolicyItemFragment} from 'storefrontapi.generated';
@@ -22,11 +23,13 @@ export async function loader({context}: Route.LoaderArgs) {
 }
 
 export default function Policies() {
+const t = useTranslations("policies-index");
+
   const {policies} = useLoaderData<typeof loader>();
 
   return (
     <div className="policies">
-      <h1>Policies</h1>
+      <h1>{t('headings.page-title')}</h1>
       <div>
         {policies.map((policy) => (
           <fieldset key={policy.id}>

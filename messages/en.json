@@ -1,0 +1,272 @@
+{
+  "policies-index": {
+    "headings": {
+      "page-title": "Policies"
+    }
+  },
+  "cart-page": {
+    "headings": {
+      "page-title": "Cart"
+    }
+  },
+  "account-layout": {
+    "navigation": {
+      "orders": "Orders ",
+      "profile": " Profile ",
+      "addresses": " Addresses "
+    },
+    "buttons": {
+      "sign-out": "Sign out"
+    }
+  },
+  "account-addresses": {
+    "headings": {
+      "addresses": "Addresses"
+    },
+    "messages": {
+      "no-addresses": "You have no addresses saved."
+    },
+    "legends": {
+      "create-address": "Create address",
+      "existing-addresses": "Existing addresses"
+    },
+    "buttons": {
+      "create-address-loading": "Creating",
+      "create-address": "Create",
+      "save-address-loading": "Saving",
+      "save-address": "Save",
+      "delete-address-loading": "Deleting",
+      "delete-address": "Delete"
+    },
+    "labels": {
+      "first-name": "First name*",
+      "last-name": "Last name*",
+      "company": "Company",
+      "address-line": "Address line*",
+      "address-line-2": "Address line 2",
+      "city": "City*",
+      "state-province": "State / Province*",
+      "zip-postal-code": "Zip / Postal Code*",
+      "country-code": "Country Code*",
+      "phone": "Phone",
+      "set-default-address": "Set as default address"
+    },
+    "placeholders": {
+      "first-name": "First name",
+      "last-name": "Last name",
+      "company": "Company",
+      "address-line-1": "Address line 1*",
+      "address-line-2": "Address line 2",
+      "city": "City",
+      "state-province": "State / Province",
+      "zip-postal-code": "Zip / Postal Code",
+      "country": "Country"
+    }
+  },
+  "search-results": {
+    "headings": {
+      "articles": "Articles",
+      "pages": "Pages",
+      "products": "Products"
+    },
+    "pagination": {
+      "load-previous-loading": "Loading...",
+      "load-previous": "↑ Load previous",
+      "load-more-loading": "Loading...",
+      "load-more": "Load more ↓"
+    },
+    "messages": {
+      "no-results": "No results, try a different search."
+    }
+  },
+  "paginated-resource-section": {
+    "buttons": {
+      "load-previous-loading": "Loading...",
+      "load-previous": "↑ Load previous",
+      "load-more-loading": "Loading...",
+      "load-more": "Load more ↓"
+    }
+  },
+  "cart-main": {
+    "empty-state": {
+      "message": "Looks like you haven’t added anything yet, let’s get you started!",
+      "continue-shopping-link": "Continue shopping →"
+    }
+  },
+  "subrequest-profiler": {
+    "notifications": {
+      "disable-cache-note": "Note: You may need to turn on 'Disable Cache' for your navigating window."
+    },
+    "empty-state": {
+      "navigate-heading": "Navigate to your app",
+      "open-localhost-description": "Open your localhost to initiate subrequest profiler"
+    },
+    "buttons": {
+      "open-app": "Open app",
+      "clear": "Clear"
+    },
+    "images": {
+      "hydrogen-logo-alt": "Hydrogen logo"
+    },
+    "headings": {
+      "subrequest-profiler": "Subrequest Profiler"
+    },
+    "badges": {
+      "development": "Development"
+    },
+    "controls": {
+      "hide-put-requests-label": "Hide cache update requests (PUT)",
+      "preserve-log-label": "Preserve Log"
+    },
+    "legend": {
+      "main-request-title": "Main Request",
+      "time-on-server": "<component0></component0> Time on server",
+      "time-to-stream": "<component0></component0> Time to stream to client",
+      "sub-request": "<component0></component0> Sub request"
+    }
+  },
+  "pagination-multiple-example": {
+    "headings": {
+      "womens-collection": "Womens",
+      "mens-collection": "Mens"
+    },
+    "buttons": {
+      "previous-loading": "Loading...",
+      "load-previous": "↑ Load previous",
+      "next-loading": "Loading...",
+      "load-more": "Load more ↓",
+      "previous-loading-mens": "Loading...",
+      "load-previous-mens": "↑ Load previous",
+      "next-loading-mens": "Loading...",
+      "load-more-mens": "Load more ↓"
+    }
+  },
+  "customer-auth-handler": {
+    "actions": {
+      "login": "Login"
+    },
+    "messages": {
+      "welcome-customer": "Welcome {customerFirstName} {customerLastName}"
+    }
+  },
+  "cart-form-fetcher-example": {
+    "labels": {
+      "gift-checkbox": "This is a gift"
+    }
+  },
+  "analytics-search-view-example": {
+    "headings": {
+      "search-page": "Search"
+    }
+  },
+  "parse-metafield-example": {
+    "labels": {
+      "date-prefix": "Date: ",
+      "variant-title": "Variant title: {parsedMetafieldParsedValueTitle}",
+      "first-collection-title": "The first collection title: {parsedMetafieldParsedValue0Title}"
+    }
+  },
+  "search-page": {
+    "headings": {
+      "page-title": "Search"
+    },
+    "forms": {
+      "search-placeholder": "Search…"
+    },
+    "buttons": {
+      "search-submit": "Search"
+    }
+  },
+  "root-layout": {
+    "errors": {
+      "boundary-heading": "Oops"
+    }
+  },
+  "partytown-google-tag-manager": {
+    "iframe": {
+      "title": "Google Tag Manager"
+    }
+  },
+  "account-activation": {
+    "headings": {
+      "activate-account": "Activate Account."
+    },
+    "descriptions": {
+      "create-password-prompt": "Create your password to activate your account."
+    },
+    "labels": {
+      "password": "Password",
+      "password-confirm": "Re-enter password"
+    },
+    "placeholders": {
+      "password": "Password",
+      "password-confirm": "Re-enter password"
+    },
+    "buttons": {
+      "save": "Save"
+    }
+  },
+  "route-content": {
+    "messages": {
+      "no-sections": "No route content sections"
+    }
+  },
+  "policies-listing": {
+    "headings": {
+      "page-title": "Policies"
+    }
+  },
+  "cart-route": {
+    "headings": {
+      "page-title": "Cart"
+    }
+  },
+  "account-navigation": {
+    "navigation": {
+      "orders": "Orders ",
+      "profile": " Profile ",
+      "addresses": " Addresses "
+    },
+    "actions": {
+      "sign-out": "Sign out"
+    }
+  },
+
+  "account-password-recovery": {
+    "messages": {
+      "request-sent-title": "Request Sent.",
+      "request-sent-description": "If that email address is in our system, you will receive an email with instructions about how to reset your password in a few minutes."
+    },
+    "links": {
+      "return-to-login": "Return to Login",
+      "login-redirect": "Login →"
+    },
+    "headings": {
+      "forgot-password": "Forgot Password."
+    },
+    "descriptions": {
+      "reset-instructions": "Enter the email address associated with your account to receive a link to reset your password."
+    },
+    "labels": {
+      "email": "Email"
+    },
+    "placeholders": {
+      "email-address": "Email address"
+    },
+    "buttons": {
+      "request-reset-link": "Request Reset Link"
+    }
+  },
+  "quantity-rules": {
+    "headings": {
+      "title": "Quantity Rules"
+    },
+    "table": {
+      "headers": {
+        "increment": "Increment",
+        "minimum": "Minimum",
+        "maximum": "Maximum"
+      }
+    }
+  }
+}

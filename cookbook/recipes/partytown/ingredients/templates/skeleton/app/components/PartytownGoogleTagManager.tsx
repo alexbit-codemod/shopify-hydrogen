@@ -1,3 +1,4 @@
+import { useTranslations } from "next-intl";
 import {useEffect, useRef} from 'react';
 
 /**
@@ -8,6 +9,8 @@ export function PartytownGoogleTagManager(props: {
   gtmContainerId: string | undefined;
   dataLayerKey?: string;
 }) {
+const t = useTranslations("partytown-google-tag-manager");
+
   const init = useRef(false);
   const {gtmContainerId, dataLayerKey = 'dataLayer'} = props;
 
@@ -58,7 +61,7 @@ export function PartytownGoogleTagManager(props: {
     <noscript>
       {/* GOOGLE TAG MANAGER NO-JS FALLBACK */}
       <iframe
-        title="Google Tag Manager"
+        title={t('iframe.title')}
         src={`https://www.googletagmanager.com/ns.html?id=${gtmContainerId}`}
         height="0"
         width="0"

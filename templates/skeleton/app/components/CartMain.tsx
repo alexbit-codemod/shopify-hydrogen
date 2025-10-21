@@ -1,3 +1,4 @@
+import { useTranslations } from "next-intl";
 import {useOptimisticCart} from '@shopify/hydrogen';
 import {Link} from 'react-router';
 import type {CartApiQueryFragment} from 'storefrontapi.generated';
@@ -51,18 +52,15 @@ function CartEmpty({
   hidden: boolean;
   layout?: CartMainProps['layout'];
 }) {
+const t = useTranslations("cart-main");
+
   const {close} = useAside();
   return (
     <div hidden={hidden}>
       <br />
-      <p>
-        Looks like you haven&rsquo;t added anything yet, let&rsquo;s get you
-        started!
-      </p>
+      <p>{t('empty-state.message')}</p>
       <br />
-      <Link to="/collections" onClick={close} prefetch="viewport">
-        Continue shopping →
-      </Link>
+      <Link to="/collections" onClick={close} prefetch="viewport">{t('empty-state.continue-shopping-link')}</Link>
     </div>
   );
 }
