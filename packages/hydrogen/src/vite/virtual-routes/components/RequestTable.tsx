@@ -1,3 +1,4 @@
+import { useTranslations } from "next-intl";
 import {useEffect} from 'react';
 import {
   buildRequestData,
@@ -24,6 +25,8 @@ export function RequestTable({
   activeEventId: string | undefined;
   setActiveEventId: (eventId: string | undefined) => void;
 }) {
+const t = useTranslations("debug-request-table");
+
   let totalMainRequests = 0;
   let totalSubRequest = 0;
 
@@ -73,9 +76,9 @@ export function RequestTable({
     <div id="request-table">
       <div>
         <div id="request-table__header" className="grid-row">
-          <div className="grid-cell">Name</div>
-          <div className="grid-cell">Cache</div>
-          <div className="grid-cell">Time</div>
+          <div className="grid-cell">{t('table.headers.name')}</div>
+          <div className="grid-cell">{t('table.headers.cache')}</div>
+          <div className="grid-cell">{t('table.headers.time')}</div>
         </div>
         <div id="request-table__content">
           {items.map((row) => (
@@ -93,14 +96,13 @@ export function RequestTable({
             >
               <div className="grid-cell">{row.url}</div>
               <div className="grid-cell">{row.cacheStatus}</div>
-              <div className="grid-cell">{row.duration}ms</div>
+              <div className="grid-cell">{t('table.cells.duration-ms', { "rowDuration": row.duration })}</div>
             </div>
           ))}
         </div>
         <div id="request-table__footer">
-          {totalMainRequests} request{totalMainRequests > 1 ? 's' : ''} |{' '}
-          {totalSubRequest} sub request
-          {totalSubRequest > 1 ? 's' : ''}
+          {t('footer.request-summary', { "totalMainRequests": totalMainRequests, "totalSubRequest": totalSubRequest })}
+          
         </div>
       </div>
     </div>

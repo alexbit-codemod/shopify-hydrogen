@@ -1,3 +1,4 @@
+import { useTranslations } from "next-intl";
 import {useLoaderData, Link} from 'react-router';
 import type {Route} from './+types/collections._index';
 import {getPaginationVariables, Image} from '@shopify/hydrogen';
@@ -43,11 +44,13 @@ function loadDeferredData({context}: Route.LoaderArgs) {
 }
 
 export default function Collections() {
+const t = useTranslations("collections-index-page");
+
   const {collections} = useLoaderData<typeof loader>();
 
   return (
     <div className="collections">
-      <h1>Collections</h1>
+      <h1>{t('headings.page-title')}</h1>
       <PaginatedResourceSection<CollectionFragment>
         connection={collections}
         resourcesClassName="collections-grid"

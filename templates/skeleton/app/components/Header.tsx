@@ -1,5 +1,6 @@
 import {Suspense} from 'react';
 import {Await, NavLink, useAsyncValue} from 'react-router';
+import { useTranslations } from "next-intl";
 import {
   type CartViewPayload,
   useAnalytics,
@@ -99,13 +100,15 @@ function HeaderCtas({
   isLoggedIn,
   cart,
 }: Pick<HeaderProps, 'isLoggedIn' | 'cart'>) {
+  const t = useTranslations("header");
+  
   return (
     <nav className="header-ctas" role="navigation">
       <HeaderMenuMobileToggle />
       <NavLink prefetch="intent" to="/account" style={activeLinkStyle}>
-        <Suspense fallback="Sign in">
-          <Await resolve={isLoggedIn} errorElement="Sign in">
-            {(isLoggedIn) => (isLoggedIn ? 'Account' : 'Sign in')}
+        <Suspense fallback={t('auth.sign-in')}>
+          <Await resolve={isLoggedIn} errorElement={t('auth.sign-in')}>
+            {(isLoggedIn) => (isLoggedIn ? t('auth.account') : t('auth.sign-in'))}
           </Await>
         </Suspense>
       </NavLink>

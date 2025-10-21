@@ -1,3 +1,4 @@
+import { useTranslations } from "next-intl";
 import {Form, Link, useActionData, data, redirect} from 'react-router';
 import type {Route} from './+types/account_.register';
 import type {CustomerCreateMutation} from 'storefrontapi.generated';
@@ -100,43 +101,45 @@ export async function action({request, context}: Route.ActionArgs) {
 }
 
 export default function Register() {
+const t = useTranslations("account-register-page");
+
   const data = useActionData<ActionResponse>();
   const error = data?.error || null;
   return (
     <div className="login">
-      <h1>Register.</h1>
+      <h1>{t('headings.page-title')}</h1>
       <Form method="POST">
         <fieldset>
-          <label htmlFor="email">Email address</label>
+          <label htmlFor="email">{t('labels.email-address')}</label>
           <input
             id="email"
             name="email"
             type="email"
             autoComplete="email"
             required
-            placeholder="Email address"
+            placeholder={t('placeholders.email-address')}
             aria-label="Email address"
             // eslint-disable-next-line jsx-a11y/no-autofocus
             autoFocus
           />
-          <label htmlFor="password">Password</label>
+          <label htmlFor="password">{t('labels.password')}</label>
           <input
             id="password"
             name="password"
             type="password"
             autoComplete="current-password"
-            placeholder="Password"
+            placeholder={t('placeholders.password')}
             aria-label="Password"
             minLength={8}
             required
           />
-          <label htmlFor="passwordConfirm">Re-enter password</label>
+          <label htmlFor="passwordConfirm">{t('labels.password-confirm')}</label>
           <input
             id="passwordConfirm"
             name="passwordConfirm"
             type="password"
             autoComplete="current-password"
-            placeholder="Re-enter password"
+            placeholder={t('placeholders.password-confirm')}
             aria-label="Re-enter password"
             minLength={8}
             required
@@ -151,11 +154,11 @@ export default function Register() {
         ) : (
           <br />
         )}
-        <button type="submit">Register</button>
+        <button type="submit">{t('buttons.register')}</button>
       </Form>
       <br />
       <p>
-        <Link to="/account/login">Login →</Link>
+        <Link to="/account/login">{t('links.login')}</Link>
       </p>
     </div>
   );

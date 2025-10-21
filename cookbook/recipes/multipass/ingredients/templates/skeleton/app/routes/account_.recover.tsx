@@ -1,3 +1,4 @@
+import { useTranslations } from "next-intl";
 import {Form, Link, useActionData, data, redirect} from 'react-router';
 import type {Route} from './+types/account_.recover';
 
@@ -43,6 +44,8 @@ export async function action({request, context}: Route.ActionArgs) {
 }
 
 export default function Recover() {
+const t = useTranslations("account-password-recovery");
+
   const action = useActionData<ActionResponse>();
 
   return (
@@ -50,26 +53,19 @@ export default function Recover() {
       <div>
         {action?.resetRequested ? (
           <>
-            <h1>Request Sent.</h1>
-            <p>
-              If that email address is in our system, you will receive an email
-              with instructions about how to reset your password in a few
-              minutes.
-            </p>
+            <h1>{t('messages.request-sent-title')}</h1>
+            <p>{t('messages.request-sent-description')}</p>
             <br />
-            <Link to="/account/login">Return to Login</Link>
+            <Link to="/account/login">{t('links.return-to-login')}</Link>
           </>
         ) : (
           <>
-            <h1>Forgot Password.</h1>
-            <p>
-              Enter the email address associated with your account to receive a
-              link to reset your password.
-            </p>
+            <h1>{t('headings.forgot-password')}</h1>
+            <p>{t('descriptions.reset-instructions')}</p>
             <br />
             <Form method="POST">
               <fieldset>
-                <label htmlFor="email">Email</label>
+                <label htmlFor="email">{t('labels.email')}</label>
                 <input
                   aria-label="Email address"
                   autoComplete="email"
@@ -77,7 +73,7 @@ export default function Recover() {
                   autoFocus
                   id="email"
                   name="email"
-                  placeholder="Email address"
+                  placeholder={t('placeholders.email-address')}
                   required
                   type="email"
                 />
@@ -91,12 +87,12 @@ export default function Recover() {
               ) : (
                 <br />
               )}
-              <button type="submit">Request Reset Link</button>
+              <button type="submit">{t('buttons.request-reset-link')}</button>
             </Form>
             <div>
               <br />
               <p>
-                <Link to="/account/login">Login →</Link>
+                <Link to="/account/login">{t('links.login-redirect')}</Link>
               </p>
             </div>
           </>

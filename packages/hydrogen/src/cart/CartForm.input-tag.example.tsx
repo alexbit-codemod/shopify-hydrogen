@@ -1,3 +1,4 @@
+import { useTranslations } from "next-intl";
 import {type ActionFunctionArgs, data} from 'react-router';
 import {
   type CartQueryDataReturn,
@@ -7,10 +8,12 @@ import {
 import invariant from 'tiny-invariant';
 
 export default function Note() {
+const t = useTranslations("cart-note-form");
+
   return (
     <CartForm action={CartForm.ACTIONS.NoteUpdate}>
       <input type="text" name="note" />
-      <button>Update Note</button>
+      <button>{t('buttons.update-note')}</button>
     </CartForm>
   );
 }
